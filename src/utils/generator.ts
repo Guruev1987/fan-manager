@@ -279,10 +279,89 @@ const liveChallengeStyle = [
   "I'm live. first tip gets my full attention. go 💜",
 ];
 
-function generateLivePost(theme?: string): string {
+// Platform-specific elements
+const platformSpecific = {
+  stripchat: {
+    openers: [
+      "I'm live on Stripchat right now",
+      "Just went live on Stripchat",
+      "Online on Stripchat and waiting",
+      "Stripchat room is open — come join",
+      "Live on Stripchat, feeling playful",
+    ],
+    ctas: [
+      "link in bio 💋",
+      "check my Stripchat link ✨",
+      "find me on Stripchat 🖤",
+      "Stripchat link in bio 💜",
+      "come find my Stripchat room 🔥",
+      "tip me on Stripchat and let's play 💋",
+      "Stripchat tokens make me happy 💜",
+    ],
+    teasers: [
+      "tokens make me extra playful tonight",
+      "private show energy on Stripchat",
+      "Stripchat goals are set for tonight",
+      "token goals on Stripchat — help me reach them 💋",
+    ],
+  },
+  mfc: {
+    openers: [
+      "I'm live on MFC right now",
+      "Just went live on MyFreeCams",
+      "Online on MFC and waiting for you",
+      "MFC room is open — come join me",
+      "Live on MyFreeCams, feeling playful",
+      "Just logged on to MFC",
+    ],
+    ctas: [
+      "come to my MFC room 💋",
+      "find me on MFC ✨",
+      "MFC room is waiting 🖤",
+      "tip me on MFC 💜",
+      "cam2cam on MFC is open 🔥",
+      "private show on MFC 💋",
+      "MFC favorites get special treatment 💜",
+    ],
+    teasers: [
+      "MFC tips make me extra playful tonight",
+      "private show energy on MFC",
+      "cam2cam is open on MFC 💋",
+      "MFC goal: make my favorites smile 💜",
+    ],
+  },
+  chaturbate: {
+    openers: [
+      "I'm live on Chaturbate right now",
+      "Just went live on Chaturbate",
+      "Online on CB and waiting for you",
+      "Chaturbate room is open — come join",
+      "Live on Chaturbate, feeling playful",
+      "Just started my CB show",
+    ],
+    ctas: [
+      "come to my CB room 💋",
+      "find me on Chaturbate ✨",
+      "CB room is waiting 🖤",
+      "tip me on Chaturbate 💜",
+      "tokens on CB make me happy 🔥",
+      "Chaturbate goals tonight 💋",
+      "CB tips = special attention 💜",
+    ],
+    teasers: [
+      "Chaturbate tokens make me extra playful tonight",
+      "tip goals on Chaturbate — help me reach them 💋",
+      "CB private show energy",
+      "Chaturbate goal: make my favorites smile 💜",
+    ],
+  },
+};
+
+function generateLivePost(theme?: string, platform?: string): string {
   const style = pick(['combo', 'combo', 'combo', 'short', 'question', 'story', 'mood', 'challenge']);
 
   let post: string;
+  const usePlatform = platform && platform in platformSpecific;
 
   switch (style) {
     case 'short':
@@ -301,12 +380,18 @@ function generateLivePost(theme?: string): string {
       post = pick(liveChallengeStyle);
       break;
     default: {
-      const opener = pick(liveOpeners);
-      const teaser = pick(liveTeasers);
-      const cta = pick(liveCTAs);
+      const opener = usePlatform ? pick(platformSpecific[platform as keyof typeof platformSpecific].openers) : pick(liveOpeners);
+      const teaser = usePlatform ? pick(platformSpecific[platform as keyof typeof platformSpecific].teasers) : pick(liveTeasers);
+      const cta = usePlatform ? pick(platformSpecific[platform as keyof typeof platformSpecific].ctas) : pick(liveCTAs);
       const extra = pick(liveExtras);
       post = `${opener} — ${teaser}. ${cta} ${extra}`.trim();
     }
+  }
+
+  // Add platform-specific CTA if not already included
+  if (usePlatform && !post.toLowerCase().includes(platform!) && Math.random() > 0.5) {
+    const platformCta = pick(platformSpecific[platform as keyof typeof platformSpecific].ctas);
+    post = `${post} ${platformCta}`;
   }
 
   if (theme) {
@@ -324,7 +409,9 @@ function generateLivePost(theme?: string): string {
   }
 
   if (post.length > 200) {
-    post = `${pick(liveOpeners)} — ${pick(liveCTAs)} ${pick(liveExtras)}`;
+    const opener = usePlatform ? pick(platformSpecific[platform as keyof typeof platformSpecific].openers) : pick(liveOpeners);
+    const cta = usePlatform ? pick(platformSpecific[platform as keyof typeof platformSpecific].ctas) : pick(liveCTAs);
+    post = `${opener} — ${cta} ${pick(liveExtras)}`;
   }
 
   return post.slice(0, 200).trim();
@@ -646,8 +733,8 @@ function generateRestPost(theme?: string): string {
 // MAIN EXPORT: generate 3 unique posts
 // ============================================================
 
-export function generateTodayPosts(mode: 'work' | 'rest', theme?: string): string[] {
-  const gen = mode === 'work' ? generateLivePost : generateRestPost;
+export function generateTodayPosts(mode: 'work' | 'rest', theme?: string, platform?: string): string[] {
+  const gen = mode === 'work' ? (t?: string) => generateLivePost(t, platform) : generateRestPost;
   const results: string[] = [];
   const seen = new Set<string>();
 

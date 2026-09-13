@@ -10,6 +10,7 @@ interface ScheduledPost {
   content: string;
   mode: 'work' | 'rest';
   theme?: string;
+  platform?: string;
 }
 
 export default function CalendarPanel() {
@@ -25,6 +26,7 @@ export default function CalendarPanel() {
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedTime, setSelectedTime] = useState('12:00');
   const [mode, setMode] = useState<'work' | 'rest'>('work');
+  const [platform, setPlatform] = useState<string>('');
   const [theme, setTheme] = useState('');
   const [toast, setToast] = useState('');
 
@@ -53,7 +55,7 @@ export default function CalendarPanel() {
       
       // Alternate between work and rest days
       const dayMode = i % 5 === 6 || i % 5 === 5 ? 'rest' : 'work';
-      const generated = generateTodayPosts(dayMode, theme.trim() || undefined);
+      const generated = generateTodayPosts(dayMode, theme.trim() || undefined, platform || undefined);
       
       // Schedule at different times
       const hours = [10, 14, 18, 20, 22];
@@ -66,14 +68,16 @@ export default function CalendarPanel() {
         content: generated[0],
         mode: dayMode,
         theme: theme.trim() || undefined,
+        platform: platform || undefined,
       });
     }
     
     setScheduledPosts(prev => [...prev, ...posts]);
     
     // Save to history
+    const platformLabel = platform ? ` · ${platform}` : '';
     posts.forEach(post => {
-      addToHistory('today', post.content, `Календарь · ${post.date} ${post.time} · ${post.mode === 'work' ? 'Рабочий день' : 'День отдыха'}`);
+      addToHistory('today', post.content, `Календарь · ${post.date} ${post.time} · ${post.mode === 'work' ? 'Рабочий день' : 'День отдыха'}${platformLabel}`);
     });
     
     showToast('Сгенерировано на неделю');
@@ -85,7 +89,7 @@ export default function CalendarPanel() {
       return;
     }
 
-    const generated = generateTodayPosts(mode, theme.trim() || undefined);
+    const generated = generateTodayPosts(mode, theme.trim() || undefined, platform || undefined);
     
     const post: ScheduledPost = {
       id: Date.now().toString(),
@@ -94,12 +98,14 @@ export default function CalendarPanel() {
       content: generated[0],
       mode,
       theme: theme.trim() || undefined,
+      platform: platform || undefined,
     };
 
     setScheduledPosts(prev => [...prev, post]);
     
     // Save to history
-    addToHistory('today', post.content, `Календарь · ${post.date} ${post.time} · ${post.mode === 'work' ? 'Рабочий день' : 'День отдыха'}`);
+    const platformLabel = platform ? ` · ${platform}` : '';
+    addToHistory('today', post.content, `Календарь · ${post.date} ${post.time} · ${post.mode === 'work' ? 'Рабочий день' : 'День отдыха'}${platformLabel}`);
     
     showToast('Добавлено в календарь');
   }
@@ -227,6 +233,68 @@ export default function CalendarPanel() {
           </div>
 
           <label style={{ display: 'block', fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '6px' }}>
+            Площадка (для рабочего дня)
+          </label>
+          <div style={{ display: 'flex', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
+            <button
+              onClick={() => setPlatform('')}
+              style={{
+                padding: '8px 14px',
+                borderRadius: '6px',
+                fontSize: '13px',
+                cursor: 'pointer',
+                border: platform === '' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+                color: platform === '' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+                background: platform === '' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+              }}
+            >
+              Любая
+            </button>
+            <button
+              onClick={() => setPlatform('stripchat')}
+              style={{
+                padding: '8px 14px',
+                borderRadius: '6px',
+                fontSize: '13px',
+                cursor: 'pointer',
+                border: platform === 'stripchat' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+                color: platform === 'stripchat' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+                background: platform === 'stripchat' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+              }}
+            >
+              Stripchat
+            </button>
+            <button
+              onClick={() => setPlatform('mfc')}
+              style={{
+                padding: '8px 14px',
+                borderRadius: '6px',
+                fontSize: '13px',
+                cursor: 'pointer',
+                border: platform === 'mfc' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+                color: platform === 'mfc' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+                background: platform === 'mfc' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+              }}
+            >
+              MyFreeCams
+            </button>
+            <button
+              onClick={() => setPlatform('chaturbate')}
+              style={{
+                padding: '8px 14px',
+                borderRadius: '6px',
+                fontSize: '13px',
+                cursor: 'pointer',
+                border: platform === 'chaturbate' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+                color: platform === 'chaturbate' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+                background: platform === 'chaturbate' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+              }}
+            >
+              Chaturbate
+            </button>
+          </div>
+
+          <label style={{ display: 'block', fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '6px' }}>
             Тема (необязательно)
           </label>
           <input
@@ -307,7 +375,7 @@ export default function CalendarPanel() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontSize: '12px', color: 'var(--color-fg-muted)', marginBottom: '4px' }}>
-                          {post.time} · {post.mode === 'work' ? 'Рабочий день' : 'День отдыха'}
+                          {post.time} · {post.mode === 'work' ? 'Рабочий день' : 'День отдыха'}{post.platform ? ` · ${post.platform.charAt(0).toUpperCase() + post.platform.slice(1)}` : ''}
                         </div>
                         <div style={{ fontSize: '14px', lineHeight: 1.5 }}>
                           {post.content}

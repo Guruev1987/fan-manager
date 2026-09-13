@@ -5,6 +5,7 @@ import { addToHistory } from '../utils/history';
 
 export default function TodayPanel() {
   const [mode, setMode] = useState<'work' | 'rest'>('work');
+  const [platform, setPlatform] = useState<string>('');
   const [theme, setTheme] = useState('');
   const [variants, setVariants] = useState<string[]>([]);
   const [toast, setToast] = useState('');
@@ -20,12 +21,13 @@ export default function TodayPanel() {
   }
 
   function handleGenerate() {
-    const posts = generateTodayPosts(mode, theme.trim() || undefined);
+    const posts = generateTodayPosts(mode, theme.trim() || undefined, platform || undefined);
     setVariants(posts);
     
     // Save to history
+    const platformLabel = platform ? ` · ${platform}` : '';
     posts.forEach(post => {
-      addToHistory('today', post, `${mode === 'work' ? 'Рабочий день' : 'День отдыха'}${theme ? ` · ${theme}` : ''}`);
+      addToHistory('today', post, `${mode === 'work' ? 'Рабочий день' : 'День отдыха'}${platformLabel}${theme ? ` · ${theme}` : ''}`);
     });
     
     showToast('Готово!');
@@ -69,6 +71,69 @@ export default function TodayPanel() {
             }}
           >
             День отдыха
+          </button>
+        </div>
+
+        {/* Platform selector */}
+        <label style={{ display: 'block', fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '6px' }}>
+          Площадка (для рабочего дня)
+        </label>
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
+          <button
+            onClick={() => setPlatform('')}
+            style={{
+              padding: '8px 14px',
+              borderRadius: '6px',
+              fontSize: '13px',
+              cursor: 'pointer',
+              border: platform === '' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+              color: platform === '' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+              background: platform === '' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+            }}
+          >
+            Любая
+          </button>
+          <button
+            onClick={() => setPlatform('stripchat')}
+            style={{
+              padding: '8px 14px',
+              borderRadius: '6px',
+              fontSize: '13px',
+              cursor: 'pointer',
+              border: platform === 'stripchat' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+              color: platform === 'stripchat' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+              background: platform === 'stripchat' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+            }}
+          >
+            Stripchat
+          </button>
+          <button
+            onClick={() => setPlatform('mfc')}
+            style={{
+              padding: '8px 14px',
+              borderRadius: '6px',
+              fontSize: '13px',
+              cursor: 'pointer',
+              border: platform === 'mfc' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+              color: platform === 'mfc' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+              background: platform === 'mfc' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+            }}
+          >
+            MyFreeCams
+          </button>
+          <button
+            onClick={() => setPlatform('chaturbate')}
+            style={{
+              padding: '8px 14px',
+              borderRadius: '6px',
+              fontSize: '13px',
+              cursor: 'pointer',
+              border: platform === 'chaturbate' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+              color: platform === 'chaturbate' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+              background: platform === 'chaturbate' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+            }}
+          >
+            Chaturbate
           </button>
         </div>
 
