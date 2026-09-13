@@ -22,6 +22,23 @@ export default function RevenuePanel() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    // Подтверждение, если уже есть данные
+    if (records.length > 0) {
+      const confirmed = confirm(
+        `У вас уже есть ${records.length} записей о доходах.\n\n` +
+        `Импорт нового файла заменит все текущие данные.\n\n` +
+        `Продолжить?`
+      );
+      
+      if (!confirmed) {
+        // Сбросить input, чтобы можно было выбрать тот же файл снова
+        if (fileInputRef.current) {
+          fileInputRef.current.value = '';
+        }
+        return;
+      }
+    }
+
     const reader = new FileReader();
     reader.onload = (event) => {
       try {
@@ -29,7 +46,7 @@ export default function RevenuePanel() {
         const parsed = parseRevenueCSV(csvText);
         
         if (parsed.length === 0) {
-          showToast('❌ Не удалось распознать данные');
+          showToast('❌ Не удалось распознать данные. Проверьте формат CSV.');
           return;
         }
 
@@ -37,9 +54,15 @@ export default function RevenuePanel() {
         saveRevenueData(parsed);
         showToast(`✅ Импортировано ${parsed.length} записей`);
       } catch (error) {
-        showToast('❌ Ошибка при импорте');
+        console.error('Import error:', error);
+        showToast('❌ Ошибка при импорте файла');
       }
     };
+    
+    reader.onerror = () => {
+      showToast('❌ Ошибка чтения файла');
+    };
+    
     reader.readAsText(file);
     
     // Reset input
@@ -80,10 +103,21 @@ export default function RevenuePanel() {
   };
 
   const handleClear = () => {
-    if (confirm('Удалить все данные о доходах?')) {
+    if (records.length === 0) {
+      showToast('ℹ️ Данные уже пусты');
+      return;
+    }
+
+    const confirmed = confirm(
+      `Вы уверены, что хотите удалить все данные о доходах?\n\n` +
+      `Будет удалено ${records.length} записей.\n\n` +
+      `Это действие нельзя отменить!`
+    );
+    
+    if (confirmed) {
       setRecords([]);
       saveRevenueData([]);
-      showToast('✅ Данные удалены');
+      showToast('✅ Все данные о доходах удалены');
     }
   };
 
@@ -130,6 +164,35 @@ export default function RevenuePanel() {
           <div style={{ fontSize: '14px', color: 'var(--color-fg-muted)', marginBottom: '24px' }}>
             Импортируй CSV файл с данными по площадкам
           </div>
+          
+          {/* Пример формата */}
+          <div style={{
+            background: 'var(--color-surface2)',
+            border: '1px solid var(--color-border)',
+            borderRadius: '8px',
+            padding: '16px',
+            marginBottom: '24px',
+            textAlign: 'left',
+            maxWidth: '600px',
+            margin: '0 auto 24px'
+          }}>
+            <div style={{ fontSize: '12px', color: 'var(--color-fg-muted)', marginBottom: '8px', fontWeight: 600 }}>
+              📋 Пример формата CSV:
+            </div>
+            <code style={{
+              display: 'block',
+              fontSize: '12px',
+              color: 'var(--color-fg)',
+              lineHeight: 1.6,
+              fontFamily: 'monospace',
+              whiteSpace: 'pre'
+            }}>
+{`Date,mfc,camsoda,chaturbate,stripchat,total,salary,paid,owed
+01.09.2026,48,13,31,141,233,1487,120,1367
+02.09.2026,6,10,133,83,232,,,,`}
+            </code>
+          </div>
+          
           <button
             onClick={() => fileInputRef.current?.click()}
             style={{
@@ -264,53 +327,93 @@ export default function RevenuePanel() {
         borderRadius: '12px',
         padding: '20px',
         marginBottom: '24px',
-        display: 'flex',
-        gap: '12px',
-        flexWrap: 'wrap'
       }}>
-        <button
-          onClick={() => fileInputRef.current?.click()}
-          style={{
-            background: 'linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dim) 100%)',
-            color: '#fff',
-            border: 'none',
-            padding: '10px 20px',
-            borderRadius: '8px',
-            fontSize: '14px',
-            fontWeight: 600,
-            cursor: 'pointer',
-          }}
-        >
-          📂 Импортировать CSV
-        </button>
-        <button
-          onClick={handleExport}
-          style={{
-            background: 'transparent',
-            border: '1px solid var(--color-border)',
-            color: 'var(--color-fg)',
-            padding: '10px 20px',
-            borderRadius: '8px',
-            fontSize: '14px',
-            cursor: 'pointer',
-          }}
-        >
-          📤 Экспорт
-        </button>
-        <button
-          onClick={handleClear}
-          style={{
-            background: 'transparent',
-            border: '1px solid var(--color-border)',
-            color: 'var(--color-fg-muted)',
-            padding: '10px 20px',
-            borderRadius: '8px',
-            fontSize: '14px',
-            cursor: 'pointer',
-          }}
-        >
-          🗑️ Очистить
-        </button>
+        {/* Информация о текущих данных */}
+        <div style={{
+          background: 'var(--color-surface2)',
+          padding: '12px 16px',
+          borderRadius: '8px',
+          marginBottom: '16px',
+          fontSize: '13px',
+          color: 'var(--color-fg-muted)',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px'
+        }}>
+          <span>📊</span>
+          <span>
+            Загружено записей: <strong style={{ color: 'var(--color-fg)' }}>{records.length}</strong>
+            {records.length > 0 && (
+              <>
+                {' '}| Период: <strong style={{ color: 'var(--color-fg)' }}>{records[0]?.date}</strong> — <strong style={{ color: 'var(--color-fg)' }}>{records[records.length - 1]?.date}</strong>
+              </>
+            )}
+          </span>
+        </div>
+
+        {/* Кнопки действий */}
+        <div style={{
+          display: 'flex',
+          gap: '12px',
+          flexWrap: 'wrap',
+          alignItems: 'center'
+        }}>
+          <button
+            onClick={() => fileInputRef.current?.click()}
+            style={{
+              background: 'linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dim) 100%)',
+              color: '#fff',
+              border: 'none',
+              padding: '10px 20px',
+              borderRadius: '8px',
+              fontSize: '14px',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            📂 {records.length > 0 ? 'Загрузить новый CSV' : 'Импортировать CSV'}
+          </button>
+          <button
+            onClick={handleExport}
+            style={{
+              background: 'transparent',
+              border: '1px solid var(--color-border)',
+              color: 'var(--color-fg)',
+              padding: '10px 20px',
+              borderRadius: '8px',
+              fontSize: '14px',
+              cursor: 'pointer',
+            }}
+          >
+            📤 Экспорт
+          </button>
+          
+          {records.length > 0 && (
+            <>
+              <div style={{
+                width: '1px',
+                height: '24px',
+                background: 'var(--color-border)',
+                margin: '0 8px'
+              }} />
+              <button
+                onClick={handleClear}
+                style={{
+                  background: 'transparent',
+                  border: '1px solid var(--color-accent)',
+                  color: 'var(--color-accent)',
+                  padding: '10px 20px',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                }}
+              >
+                🗑️ Очистить все данные
+              </button>
+            </>
+          )}
+        </div>
+        
         <input
           ref={fileInputRef}
           type="file"
