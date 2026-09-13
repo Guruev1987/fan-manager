@@ -17,10 +17,9 @@ export default function TodayPanel() {
   }
 
   function handleGenerate() {
-    console.log('Generating posts for mode:', mode, 'theme:', theme);
     const posts = generateTodayPosts(mode, theme.trim() || undefined);
-    console.log('Generated posts:', posts);
     setVariants(posts);
+    showToast('Готово!');
   }
 
   return (
