@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import TodayPanel from './components/TodayPanel';
 import FansPanel from './components/FansPanel';
+import BreakPanel from './components/BreakPanel';
 
-type Tab = 'today' | 'fans';
+type Tab = 'today' | 'fans' | 'break';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<Tab>('today');
@@ -10,6 +11,7 @@ export default function App() {
   const tabs: { id: Tab; label: string }[] = [
     { id: 'today', label: 'Сегодня' },
     { id: 'fans', label: 'Топ-фанаты' },
+    { id: 'break', label: 'Перерыв' },
   ];
 
   return (
@@ -52,6 +54,7 @@ export default function App() {
       {/* Panels */}
       {activeTab === 'today' && <TodayPanel />}
       {activeTab === 'fans' && <FansPanel />}
+      {activeTab === 'break' && <BreakPanel />}
     </div>
   );
 }

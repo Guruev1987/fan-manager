@@ -1002,3 +1002,321 @@ export function generateFanMessage(
   const message = `${greeting}\n\n${body}`;
   return message.trim();
 }
+
+// ============================================================
+// BREAK MESSAGES
+// ============================================================
+
+const breakAnnouncements = [
+  "taking a short break, back soon 💜",
+  "stepping away for a bit, don't miss me too much ✨",
+  "need a little reset, I'll be back before you know it 💋",
+  "going offline for a few days to recharge 🖤",
+  "taking some time for myself, see you soon ✨",
+  "short break, long comeback — you'll want to see what's next 💋",
+  "going dark for a bit, but I'll return better than ever 🖤",
+  "need to recharge my social battery, brb 💜",
+  "taking a breather, the comeback will be worth it ✨",
+  "stepping back for a minute, don't go anywhere 💋",
+  "offline for a bit, but already planning my return 🖤",
+  "need some rest, I'll be back with energy to spare 💜",
+  "taking a break, but I'm not going far ✨",
+  "short pause, big plans for when I'm back 💋",
+  "going offline to reset, see you on the other side 🖤",
+  "need a minute, but I'll be back stronger 💜",
+  "taking time to recharge, the next chapter will be fire ✨",
+  "stepping away briefly, don't forget about me 💋",
+  "offline for a bit, but I'm already thinking about coming back 🖤",
+  "need some rest, the comeback will be legendary 💜",
+  "taking a break, but I'm still your problem ✨",
+  "going dark temporarily, but I'll return with a vengeance 💋",
+  "need to reset, see you soon with fresh energy 🖤",
+  "short break, big things coming when I'm back 💜",
+  "stepping away for a bit, but I'll be worth the wait ✨",
+];
+
+const breakReasons = [
+  "need to recharge after a long stretch",
+  "taking time to plan some new content",
+  "need a mental reset",
+  "recharging my creative batteries",
+  "taking care of myself for a bit",
+  "need to rest so I can come back 100%",
+  "taking a minute to breathe",
+  "need to reset and refocus",
+  "recharging so I can give you my best",
+  "taking time to plan something special",
+  "need a break to come back stronger",
+  "recharging my energy for the next round",
+  "taking time to rest and reflect",
+  "need to reset before the next chapter",
+  "recharging so I can be extra when I'm back",
+  "taking a minute to myself",
+  "need to rest up for what's coming next",
+  "recharging my social battery",
+  "taking time to plan some exciting things",
+  "need a break to come back refreshed",
+];
+
+const breakPromises = [
+  "I'll be back better than ever ✨",
+  "the comeback will be worth the wait 💋",
+  "I'll return with new energy and ideas 🖤",
+  "you'll want to see what I have planned 💜",
+  "I'll be back before you can handle it ✨",
+  "the return will be legendary 💋",
+  "I'll come back with something special 🖤",
+  "you won't believe what I have planned 💜",
+  "I'll be back and better than ever ✨",
+  "the comeback is going to be fire 💋",
+  "I'll return refreshed and ready to go 🖤",
+  "you'll be glad you waited 💜",
+  "I'll be back with a vengeance ✨",
+  "the return will be unforgettable 💋",
+  "I'll come back stronger than ever 🖤",
+  "you won't want to miss what's next 💜",
+  "I'll be back and the energy will be unmatched ✨",
+  "the comeback will make up for the wait 💋",
+  "I'll return with new vibes and fresh energy 🖤",
+  "you'll see why it was worth waiting 💜",
+];
+
+const breakCTAs = [
+  "don't forget about me 💋",
+  "stay close, I'll be back soon ✨",
+  "miss me a little 🖤",
+  "I'll be thinking of you 💜",
+  "don't go anywhere ✨",
+  "I'll see you on the other side 💋",
+  "stay tuned 🖤",
+  "I'll be back before you know it 💜",
+  "don't forget who your favorite is ✨",
+  "I'll return the favor 💋",
+  "wait for me 🖤",
+  "I'll make it worth the wait 💜",
+  "stay loyal ✨",
+  "I'll be back to spoil you 💋",
+  "don't replace me 🖤",
+  "I'll return with something special 💜",
+  "keep my seat warm ✨",
+  "I'll be worth the patience 💋",
+  "stay close 🖤",
+  "I'll come back to you 💜",
+];
+
+const breakReturnTeasers = [
+  "I've got plans for when I'm back ✨",
+  "the return is going to be something else 💋",
+  "I'm already planning the comeback 🖤",
+  "you're not ready for what's next 💜",
+  "the return will be epic ✨",
+  "I've been thinking about what to do when I'm back 💋",
+  "the comeback is going to surprise you 🖤",
+  "I'm plotting something special 💜",
+  "the return is going to be unforgettable ✨",
+  "I've got ideas for when I'm back 💋",
+  "the comeback is going to be legendary 🖤",
+  "I'm planning something you'll love 💜",
+  "the return is going to be fire ✨",
+  "I've been thinking about you while I'm away 💋",
+  "the comeback is going to make up for everything 🖤",
+  "I'm planning something special 💜",
+  "the return is going to be worth it ✨",
+  "I've got surprises for when I'm back 💋",
+  "the comeback is going to be amazing 🖤",
+  "I'm thinking about what to show you when I return 💜",
+];
+
+const breakShortPunchy = [
+  "brb. don't miss me too much 💋",
+  "offline for a bit. be back soon ✨",
+  "taking a break. stay loyal 🖤",
+  "going dark. return will be fire 💜",
+  "need a reset. see you soon ✨",
+  "stepping away. don't forget me 💋",
+  "recharging. comeback incoming 🖤",
+  "offline briefly. worth the wait 💜",
+  "taking time. be back stronger ✨",
+  "pausing. but not gone 💋",
+  "resting. returning refreshed 🖤",
+  "break time. stay tuned 💜",
+  "away for a bit. miss me ✨",
+  "resetting. coming back better 💋",
+  "offline. but not for long 🖤",
+  "brb. plotting my return 💜",
+  "taking a minute. stay close ✨",
+  "recharging. return will be epic 💋",
+  "away. but thinking of you 🖤",
+  "break mode. comeback loading 💜",
+];
+
+const breakMoodStyle = [
+  "mood: offline but unforgettable 💋",
+  "mood: resting but plotting ✨",
+  "mood: away but still your problem 🖤",
+  "mood: recharging but ready 💜",
+  "mood: paused but not gone ✨",
+  "mood: resting but dangerous 💋",
+  "mood: offline but still the main character 🖤",
+  "mood: away but worth the wait 💜",
+  "mood: recharging but already planning ✨",
+  "mood: paused but unforgettable 💋",
+  "mood: offline but still causing trouble 🖤",
+  "mood: resting but ready to return 💜",
+  "mood: away but still your obsession ✨",
+  "mood: recharging but already missed 💋",
+  "mood: paused but plotting the comeback 🖤",
+];
+
+export function generateBreakPosts(
+  duration: string,
+  reason?: string
+): string[] {
+  const results: string[] = [];
+  const seen = new Set<string>();
+
+  const durationText = duration.toLowerCase();
+
+  function generateOne(): string {
+    const style = pick(['announcement', 'announcement', 'short', 'mood', 'promise']);
+
+    let post: string;
+
+    switch (style) {
+      case 'short':
+        post = pick(breakShortPunchy);
+        break;
+      case 'mood':
+        post = pick(breakMoodStyle);
+        break;
+      case 'promise': {
+        const announcement = pick(breakAnnouncements);
+        const promise = pick(breakPromises);
+        const cta = pick(breakCTAs);
+        post = `${announcement} — ${promise} ${cta}`;
+        break;
+      }
+      default: {
+        const announcement = pick(breakAnnouncements);
+        const cta = pick(breakCTAs);
+        post = `${announcement} ${cta}`;
+      }
+    }
+
+    // Add duration context
+    if (durationText && !post.includes(durationText)) {
+      const durationIntros = [
+        `taking ${durationText} off. `,
+        `break for ${durationText}. `,
+        `offline for ${durationText}. `,
+        `away for ${durationText}. `,
+        `${durationText} break. `,
+      ];
+      if (Math.random() > 0.5) {
+        post = pick(durationIntros) + post;
+      }
+    }
+
+    // Add reason if provided
+    if (reason && Math.random() > 0.6) {
+      const reasonIntros = [
+        `${reason}. `,
+        `reason: ${reason.toLowerCase()}. `,
+        `because ${reason.toLowerCase()}. `,
+      ];
+      if (Math.random() > 0.5) {
+        post = pick(reasonIntros) + post;
+      }
+    }
+
+    if (post.length > 200) {
+      post = `${pick(breakAnnouncements)} ${pick(breakCTAs)}`;
+    }
+
+    return post.slice(0, 200).trim();
+  }
+
+  let attempts = 0;
+  while (results.length < 3 && attempts < 30) {
+    const post = generateOne();
+    if (!seen.has(post)) {
+      seen.add(post);
+      results.push(post);
+    }
+    attempts++;
+  }
+
+  while (results.length < 3) {
+    results.push(generateOne());
+  }
+
+  return results;
+}
+
+export function generateBreakReturnPost(): string {
+  const returnOpeners = [
+    "I'm back ✨",
+    "I'm back and better than ever 💋",
+    "I've returned 🖤",
+    "I'm back and ready 💜",
+    "I'm back and the energy is unmatched ✨",
+    "I'm back and I missed you 💋",
+    "I'm back and I brought surprises 🖤",
+    "I'm back and feeling myself 💜",
+    "I'm back and the comeback is real ✨",
+    "I'm back and worth the wait 💋",
+    "I'm back and the break was worth it 🖤",
+    "I'm back and ready to cause trouble 💜",
+    "I'm back and the energy is fire ✨",
+    "I'm back and I've got stories 💋",
+    "I'm back and better than you remember 🖤",
+  ];
+
+  const returnTeasers = [
+    "I've got so much to show you ✨",
+    "the break was worth it 💋",
+    "I'm refreshed and ready 🖤",
+    "I've got new energy 💜",
+    "I'm back with ideas ✨",
+    "the return is going to be special 💋",
+    "I'm back and feeling dangerous 🖤",
+    "I've got surprises for you 💜",
+    "I'm back and the vibes are immaculate ✨",
+    "I'm back and ready to spoil you 💋",
+    "I'm back and the content is going to be fire 🖤",
+    "I've got so much to show you 💜",
+    "I'm back and the energy is unmatched ✨",
+    "I'm back and ready to make up for lost time 💋",
+    "I'm back and the return is going to be legendary 🖤",
+  ];
+
+  const returnCTAs = [
+    "come see what's new ✨",
+    "come say hi 💋",
+    "come watch 🖤",
+    "come find me 💜",
+    "come see what I've been planning ✨",
+    "come catch up 💋",
+    "come see the comeback 🖤",
+    "come say welcome back 💜",
+    "come see what's changed ✨",
+    "come celebrate with me 💋",
+    "come see the return 🖤",
+    "come say hi, I missed you 💜",
+    "come see what's next ✨",
+    "come watch the comeback 💋",
+    "come see what I've been up to 🖤",
+  ];
+
+  const opener = pick(returnOpeners);
+  const teaser = pick(returnTeasers);
+  const cta = pick(returnCTAs);
+
+  let post = `${opener} — ${teaser}. ${cta}`;
+
+  if (post.length > 200) {
+    post = `${opener} ${cta}`;
+  }
+
+  return post.slice(0, 200).trim();
+}
