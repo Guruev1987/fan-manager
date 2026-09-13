@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { callClaude } from '../utils/api';
+import { generateFanMessage } from '../utils/generator';
 
 interface Fan {
   id: string;
@@ -44,7 +44,7 @@ export default function FansPanel() {
   const [fNote, setFNote] = useState('');
 
   // Draft state per fan
-  const [drafts, setDrafts] = useState<Record<string, { text: string; loading: boolean }>>({});
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
 
   function showToast(msg: string) {
     setToast(msg);
@@ -86,17 +86,10 @@ export default function FansPanel() {
     setFans(prev => prev.filter(f => f.id !== id));
   }
 
-  async function handleGenerateDraft(fan: Fan) {
-    setDrafts(prev => ({ ...prev, [fan.id]: { text: '', loading: true } }));
-    try {
-      const ds = daysSince(fan.lastDate);
-      const system = "You write a short, warm, playful and slightly teasing personal re-engagement message in English from an adult webcam model to a paying fan who hasn't tipped in a while. Tone: flirtatious, findom-adjacent confidence allowed, but never explicit or graphic. 2-4 sentences. Respond with ONLY the message text, nothing else.";
-      const userMsg = `Fan name: ${fan.name}. Platform: ${fan.platform}. Total spent historically: $${fan.total}. Days since last tip: ${ds !== null ? ds : "unknown"}. Note about this fan: ${fan.note || "none"}.`;
-      const draft = await callClaude(system, userMsg);
-      setDrafts(prev => ({ ...prev, [fan.id]: { text: draft, loading: false } }));
-    } catch (e: any) {
-      setDrafts(prev => ({ ...prev, [fan.id]: { text: 'Не получилось — попробуй ещё раз.', loading: false } }));
-    }
+  function handleGenerateDraft(fan: Fan) {
+    const ds = daysSince(fan.lastDate);
+    const message = generateFanMessage(fan.name, fan.platform, fan.total, ds, fan.note);
+    setDrafts(prev => ({ ...prev, [fan.id]: message }));
   }
 
   // Compute summary
@@ -239,10 +232,9 @@ export default function FansPanel() {
                 <div className="mt-2.5 flex gap-2 flex-wrap">
                   <button
                     onClick={() => handleGenerateDraft(f)}
-                    disabled={draft?.loading}
-                    className="bg-accent text-white border-none py-1.5 px-3 rounded-lg text-[13px] cursor-pointer disabled:opacity-50"
+                    className="bg-accent text-white border-none py-1.5 px-3 rounded-lg text-[13px] cursor-pointer"
                   >
-                    {draft?.loading ? 'Генерирую...' : 'Черновик сообщения'}
+                    Черновик сообщения
                   </button>
                   <button
                     onClick={() => handleDeleteFan(f.id)}
@@ -251,11 +243,11 @@ export default function FansPanel() {
                     Удалить
                   </button>
                 </div>
-                {draft && !draft.loading && (
+                {draft && (
                   <div className="mt-3 bg-surface-2 border border-border rounded-lg py-3 px-3.5 text-sm leading-relaxed">
-                    {draft.text}
+                    <div className="whitespace-pre-line">{draft}</div>
                     <button
-                      onClick={() => copyText(draft.text)}
+                      onClick={() => copyText(draft)}
                       className="block mt-2 bg-transparent border border-border text-text py-1.5 px-3 rounded-lg text-[13px] cursor-pointer hover:bg-surface transition-colors"
                     >
                       Копировать
