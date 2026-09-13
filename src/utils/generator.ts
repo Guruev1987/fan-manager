@@ -726,6 +726,27 @@ const recallConnection = [
   "I noticed your absence and it bothered me.",
   "You've been on my mind more than I'd admit.",
   "I've been waiting for you to come back.",
+  // New re-engagement templates from research
+  "Did you miss me? Because I didn't forget about you 💋",
+  "I wore this just for the OGs. Want in? 😈",
+  "Remember that thing you loved? I made something new inspired by it ✨",
+  "Haven't heard from you in a bit and I miss our chats 💜",
+  "I've been thinking about you and it's distracting 🖤",
+  "You've been quiet. That's not like you 💋",
+  "I noticed you stopped watching. Everything okay? 💜",
+  "It's been too long. Let's fix that ✨",
+  "I've got something that reminded me of you 🖤",
+  "You used to be here all the time. What happened? 💋",
+  "I saved something special for when you came back 💜",
+  "The vibes haven't been right without you ✨",
+  "I've been waiting for the right moment to reach out 🖤",
+  "You've been on my mind more than usual 💋",
+  "I noticed you slipped away. Come back 💜",
+  "The energy's been off without you here ✨",
+  "I've got news and you're the first person I want to tell 🖤",
+  "Remember us? I do 💋",
+  "I've been holding onto something for you 💜",
+  "You disappeared and I noticed ✨",
 ];
 
 const teaseOrFlirt = [
@@ -764,6 +785,27 @@ const teaseOrFlirt = [
   "I've been feeling myself and I need you to confirm 💋",
   "I've been up to things that need an audience 👀",
   "I've been in my element and you should see it ✨",
+  // New tease templates from research
+  "The full version is definitely not safe for Twitter 👀",
+  "This gets way better on the other side 🔥",
+  "I shot this just for you 💋",
+  "Remember when you asked for that? Just found the perfect one 🖤",
+  "I might have made a little something new and thought of you ✨",
+  "Want a sneak peek? 💜",
+  "This one's a little wilder than the last 😈",
+  "I've got something that'll make you forget you were gone 💋",
+  "The things I've been planning... you're not ready 🖤",
+  "I've been working on something special. Just for my favorites ✨",
+  "You're going to love what I've been up to 💜",
+  "I've got a surprise that'll make up for your absence 💋",
+  "This is the content you've been missing 🖤",
+  "I've been saving the best for when you came back ✨",
+  "You're going to want to see this 💜",
+  "I've got something that'll make you stay 💋",
+  "This is what you've been missing out on 🖤",
+  "I've been creating things just for you ✨",
+  "You're going to lose your mind over this 💜",
+  "I've got content that'll make you forget everyone else 💋",
 ];
 
 const findomConfidence = [
@@ -797,6 +839,27 @@ const findomConfidence = [
   "The best way to say 'I missed you' is through the screen 💜",
   "I notice who comes back. And who doesn't. Choose wisely 🖤",
   "You know how to get my attention. You've done it before 💋",
+  // New findom templates from research
+  "Words were nice. The tribute was better 💅",
+  "Bow down and show me how much you worship me 🖤",
+  "My bank account is full because I know how to drain yours 💋",
+  "I deserve it. You know it. Send it 💅",
+  "Your wallet called. It misses me 💜",
+  "I'm not expensive. You're just not trying hard enough 😈",
+  "Generosity is your love language. Show me 💋",
+  "I don't need your excuses. I need your tribute 💅",
+  "You know what makes me happy. Do it 🖤",
+  "My attention isn't free. Neither is my smile 💋",
+  "I'm worth every penny. Come prove it 💅",
+  "Your generosity is the only language I speak 💜",
+  "I don't beg. I expect 😈",
+  "Show me you remember me. With numbers 💋",
+  "I'm not asking. I'm suggesting 💅",
+  "Your tribute is your ticket back in 🖤",
+  "I remember who treats me right. You used to 💜",
+  "The way to my heart? You already know 💋",
+  "I don't chase. I attract. With standards 💅",
+  "Your silence is loud. Your tribute would be louder 😈",
 ];
 
 const softClose = [
@@ -830,6 +893,27 @@ const softClose = [
   "I'll be here, looking expensive 💋",
   "Come back soon, babe 💜",
   "I'll save you a spot 🖤",
+  // New urgency/exclusivity templates from research
+  "Available for 12 hours only ⏰",
+  "This gets deleted after tonight 🖤",
+  "Only 5 people get access to this one 💋",
+  "I only do this once a month. You've got a spot if you're quick ✨",
+  "Don't miss out — this won't last 💜",
+  "Limited spots available. Claim yours 🖤",
+  "This offer expires soon 💋",
+  "You don't want to miss this ✨",
+  "Act fast or miss out 💜",
+  "This is a one-time thing 🖤",
+  "Don't let this slip away 💋",
+  "Only for my favorites ✨",
+  "This won't be around for long 💜",
+  "Grab it before it's gone 🖤",
+  "Exclusive access — don't waste it 💋",
+  "This is your chance ✨",
+  "Limited time only 💜",
+  "You've been warned 🖤",
+  "Don't say I didn't tell you 💋",
+  "This is special. Don't miss it ✨",
 ];
 
 const midEnergy = [
@@ -941,6 +1025,41 @@ export function generateFanMessage(
         " I'm glad you found me, you'll stay 💋",
         " Welcome to the show ✨",
         " You've got good taste 💜",
+      ]);
+    } else if (noteLower.includes('leather') || noteLower.includes('кож') || noteLower.includes('latex')) {
+      personalTouch = pick([
+        " Remember when you asked for that leather look? Just found the perfect one 🖤",
+        " I found that leather outfit you loved. It's yours if you want it 💋",
+        " I've got something in leather that'll make you weak 💜",
+        " Remember the leather? I've got new ideas ✨",
+      ]);
+    } else if (noteLower.includes('cosplay') || noteLower.includes('косплей') || noteLower.includes('anime')) {
+      personalTouch = pick([
+        " I've been working on new cosplay ideas. You'd love them ✨",
+        " Got a new cosplay that reminded me of you 💋",
+        " I've been cosplaying and it's been amazing 🖤",
+        " New cosplay alert — you're going to love this 💜",
+      ]);
+    } else if (noteLower.includes('foot') || noteLower.includes('ног') || noteLower.includes('feet')) {
+      personalTouch = pick([
+        " I've got something for your favorite thing 👀",
+        " Been working on content you'll love 💋",
+        " I've got new stuff in that area you like 🖤",
+        " Got something special for you ✨",
+      ]);
+    } else if (noteLower.includes('voice') || noteLower.includes('голос') || noteLower.includes('audio')) {
+      personalTouch = pick([
+        " I've been recording things and thought of you 💜",
+        " Got a voice note that'll make your day 💋",
+        " I've got something audio that you'll love 🖤",
+        " Been working on voice content ✨",
+      ]);
+    } else if (noteLower.includes('custom') || noteLower.includes('кастом') || noteLower.includes('personal')) {
+      personalTouch = pick([
+        " Only five of these customs left. Want one? 💋",
+        " I've got limited custom spots available 🖤",
+        " Got room for one more custom. Interested? ✨",
+        " I'm taking custom requests. You in? 💜",
       ]);
     } else {
       personalTouch = ` I remember you mentioned ${note.slice(0, 40)} — still thinking about it.`;
