@@ -36,15 +36,15 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const tabs: { id: Tab; label: string; icon: string; shortcut: string }[] = [
-    { id: 'dashboard', label: 'Главная', icon: '🏠', shortcut: '1' },
-    { id: 'today', label: 'Сегодня', icon: '✨', shortcut: '2' },
-    { id: 'fans', label: 'Фанаты', icon: '💜', shortcut: '3' },
-    { id: 'break', label: 'Перерыв', icon: '🌙', shortcut: '4' },
-    { id: 'calendar', label: 'Календарь', icon: '📅', shortcut: '5' },
-    { id: 'history', label: 'История', icon: '📚', shortcut: '6' },
-    { id: 'analytics', label: 'Аналитика', icon: '📊', shortcut: '7' },
-    { id: 'quickreplies', label: 'Ответы', icon: '💬', shortcut: '8' },
+  const tabs: { id: Tab; label: string; shortcut: string }[] = [
+    { id: 'dashboard', label: 'Главная', shortcut: '1' },
+    { id: 'today', label: 'Сегодня', shortcut: '2' },
+    { id: 'fans', label: 'Фанаты', shortcut: '3' },
+    { id: 'break', label: 'Перерыв', shortcut: '4' },
+    { id: 'calendar', label: 'Календарь', shortcut: '5' },
+    { id: 'history', label: 'История', shortcut: '6' },
+    { id: 'analytics', label: 'Аналитика', shortcut: '7' },
+    { id: 'quickreplies', label: 'Ответы', shortcut: '8' },
   ];
 
   return (
@@ -109,7 +109,6 @@ export default function App() {
               fontWeight: activeTab === tab.id ? 500 : 400,
             }}
           >
-            <span style={{ fontSize: '14px' }}>{tab.icon}</span>
             {tab.label}
           </button>
         ))}
