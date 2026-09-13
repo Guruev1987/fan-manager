@@ -5,10 +5,6 @@ function pick<T>(arr: T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function chance(pct: number): boolean {
-  return Math.random() * 100 < pct;
-}
-
 // ============================================================
 // TODAY: LIVE / WORK MODE
 // ============================================================
@@ -39,6 +35,21 @@ const liveOpeners = [
   "Broadcasting live and feeling reckless",
   "Hey babe, I'm on",
   "Just started and the energy is already 🔥",
+  "Finally online — been waiting all day for this",
+  "Live and already in my element",
+  "The stream is up and so is my mood",
+  "Just pressed go live and I'm not stopping",
+  "I'm live and the night is young",
+  "Camera's rolling, I'm glowing, you should be here",
+  "Online and already feeling like your favorite mistake",
+  "Live from my room to your screen 💋",
+  "Just went live and the vibes are immaculate",
+  "I'm on and I'm not being subtle about it",
+  "Broadcasting live and feeling like trouble",
+  "Online and already causing problems",
+  "Live, loaded, and looking for attention",
+  "The show is on — and I'm the main event",
+  "Just started, already sweating (in a good way)",
 ];
 
 const liveTeasers = [
@@ -70,6 +81,26 @@ const liveTeasers = [
   "feeling like a brat tonight, who's gonna handle me?",
   "the view is *really* good from this angle",
   "already blushing and we just started",
+  "wearing that thing you said you liked",
+  "in my brat era and it shows 😈",
+  "the outfit is barely an outfit",
+  "feeling like a main character tonight",
+  "about to ruin someone's self control",
+  "the mirror was right about this outfit",
+  "already off the rails and we just started",
+  "wearing confidence and nothing else",
+  "feeling like your new obsession",
+  "the camera angle is *very* generous tonight",
+  "in a mood that needs an audience",
+  "feeling extra touchy today",
+  "about to test your willpower",
+  "the playlist is doing things to me",
+  "feeling like a problem you want to have",
+  "wearing the expression you can't resist",
+  "the vibe is 'come closer'",
+  "feeling like your favorite bad decision",
+  "about to make your night 10x better",
+  "the mood is 'you should've been here sooner'",
 ];
 
 const liveCTAs = [
@@ -98,9 +129,29 @@ const liveCTAs = [
   "first person to tip gets a surprise",
   "come watch before I change my mind",
   "I'm not gonna beg... okay maybe a little",
+  "come ruin my focus, I dare you",
+  "the door's open, the mood is set",
+  "you're one click away from a good time",
+  "come make me smile, I'm easy tonight",
+  "come say hi and I'll make it worth it",
+  "the chat's waiting for you",
+  "come be my favorite tonight",
+  "I promise I'm better than whatever you're doing right now",
+  "come be the reason I stay up late",
+  "come say hi before I find someone else to bother 😈",
+  "I'm live and in the mood to be spoiled",
+  "come keep me from making bad decisions (or encourage them)",
+  "come watch, you know you want to",
+  "the room's warm but it'd be warmer with you",
+  "come be my distraction of the night",
+  "I'm live and already thinking about you",
+  "come say hi, I don't bite... much",
+  "I'm here, you're there, let's fix that",
+  "come make my night, I'll make yours",
+  "the show's better when you're here, trust me",
 ];
 
-const liveExtras = ["🔥", "💋", "✨", "🖤", "💜", "😈", "👀", "💅", "🫦", "", "", "", ""];
+const liveExtras = ["🔥", "💋", "✨", "🖤", "💜", "😈", "👀", "💅", "🫦", "🌶️", "💦", "🥵", "", "", "", "", ""];
 
 // Alternate full-post structures for variety
 const liveShortPunchy = [
@@ -119,6 +170,21 @@ const liveShortPunchy = [
   "your attention please 🖤 I'm live",
   "live now, don't make me repeat myself",
   "online and already causing problems",
+  "live. come. watch. tip. repeat.",
+  "on air and in my element",
+  "live and unfiltered tonight",
+  "currently: your favorite notification 🔔",
+  "online and up to no good",
+  "live and loving it. come join.",
+  "broadcasting trouble, come catch it",
+  "I'm live. that's the tweet.",
+  "on cam. no excuses. come watch.",
+  "live and already winning tonight",
+  "currently: the reason you'll stay up late",
+  "online. playful. dangerous. come see.",
+  "live and feeling myself. you should too.",
+  "on air and unapologetic",
+  "live now, regrets later (maybe)",
 ];
 
 const liveQuestionStyle = [
@@ -132,6 +198,21 @@ const liveQuestionStyle = [
   "guess who's live and feeling reckless? 🫦",
   "who's watching? I'm live and lonely 😈",
   "should I keep this outfit on? come tell me — I'm live",
+  "who's gonna be my favorite tonight? I'm live 💜",
+  "wanna make me laugh? I'm live and easily amused",
+  "who's gonna tip first? I'm live and feeling generous",
+  "should I turn the lights down? I'm live and curious 👀",
+  "who's up for trouble? I'm live and in the mood",
+  "wanna see something you shouldn't? I'm live 😈",
+  "who's gonna keep me up late? I'm live and restless",
+  "should I do a show or just chat? I'm live and undecided 💋",
+  "who's gonna be my distraction? I'm live and bored",
+  "wanna play a game? I'm live and feeling playful 🎲",
+  "who's gonna make me blush first? I'm live 🫦",
+  "should I change the music? I'm live and taking suggestions",
+  "who's gonna spoil me tonight? I'm live and expecting 💅",
+  "wanna see my new outfit? I'm live and proud of it ✨",
+  "who's gonna be the reason I stay on late? I'm live 🖤",
 ];
 
 const liveStoryStyle = [
@@ -143,10 +224,63 @@ const liveStoryStyle = [
   "my cat just walked across the keyboard and I'm live. chaos energy tonight 😈",
   "lit a candle, put on that playlist, went live. the mood is set 💜",
   "just told myself 'one hour max' and went live. we'll see how that goes 👀",
+  "ordered takeout, ate half of it, and went live. priorities 💅",
+  "just finished a shower, threw on something cute, went live. simple.",
+  "my phone died twice but I'm live now. dedication 🖤",
+  "just danced around my room for 10 minutes before going live. the energy is *it* 🔥",
+  "tried three outfits before going live. this one won. come see why 💋",
+  "just told my roommate I'm 'working' and went live. she knows what that means 😈",
+  "made myself a drink, put on something tiny, went live. the night's young ✨",
+  "just spent 15 minutes on my makeup and now I'm live. respect the effort 💜",
+  "just got a text that put me in a mood. I'm live. come fix me 🖤",
+  "just finished a workout, still glowing, went live. timing is everything 🔥",
+  "just reorganized my room, found something I forgot I had, went live. surprise 👀",
+  "just listened to that one song and went live. you know the one 😈",
+  "just got out of bed, didn't bother with pants, went live. honest 💋",
+  "just told myself 'be good tonight' and then went live. lied immediately 😈",
+  "just made tea, put on silk, went live. cozy but dangerous ✨",
+  "just had the best idea and went live before I forgot it. come watch 🖤",
+  "just got a compliment from myself in the mirror and went live. confidence is key 💅",
+];
+
+const liveMoodStyle = [
+  "mood: live, loose, and looking for trouble. come play 🔥",
+  "mood: bratty and broadcasting. handle it 😈",
+  "mood: soft, sweet, and streaming. come say hi 💜",
+  "mood: dangerous and live. your call 🖤",
+  "mood: playful and online. come keep up 💋",
+  "mood: confident and camera-ready. come watch ✨",
+  "mood: flirty and live. don't be shy 👀",
+  "mood: reckless and streaming. join me 🫦",
+  "mood: cozy but naughty. come see 🌙",
+  "mood: extra and live. obviously 💅",
+  "mood: your new obsession. I'm live 💜",
+  "mood: trouble with a camera. I'm live 😈",
+  "mood: sweet but spicy. I'm live 🌶️",
+  "mood: feeling myself and streaming. come vibe ✨",
+  "mood: playful problem. I'm live 💋",
+];
+
+const liveChallengeStyle = [
+  "I dare you to come watch me right now. I'm live 🔥",
+  "bet you can't last 5 minutes in my room. I'm live 😈",
+  "if you're not live with me in 2 minutes, you owe me 💋",
+  "come watch me and tell me I'm not worth it. I dare you. I'm live 🖤",
+  "I'm live and challenging you to make me blush first 🫦",
+  "I'm live. first person to make me laugh gets a prize 💜",
+  "I'm live and betting you can't look away 👀",
+  "I'm live. come try to handle me. good luck 😈",
+  "I'm live and I'm not making it easy for you 🔥",
+  "I'm live. come prove you're my favorite 💋",
+  "I'm live and I'm extra tonight. can you keep up? 💅",
+  "I'm live. come try to distract me. I dare you ✨",
+  "I'm live and feeling competitive. come play 🖤",
+  "I'm live. come see if you can make me break character 😈",
+  "I'm live. first tip gets my full attention. go 💜",
 ];
 
 function generateLivePost(theme?: string): string {
-  const style = pick(['combo', 'combo', 'combo', 'short', 'question', 'story']);
+  const style = pick(['combo', 'combo', 'combo', 'short', 'question', 'story', 'mood', 'challenge']);
 
   let post: string;
 
@@ -159,6 +293,12 @@ function generateLivePost(theme?: string): string {
       break;
     case 'story':
       post = pick(liveStoryStyle);
+      break;
+    case 'mood':
+      post = pick(liveMoodStyle);
+      break;
+    case 'challenge':
+      post = pick(liveChallengeStyle);
       break;
     default: {
       const opener = pick(liveOpeners);
@@ -177,6 +317,8 @@ function generateLivePost(theme?: string): string {
       `${theme} mode: activated. `,
       `tonight's theme: ${theme.toLowerCase()} 🖤 `,
       `${theme} — that's the energy tonight. `,
+      `focused on ${theme.toLowerCase()} tonight. `,
+      `${theme.toLowerCase()} is the mission. come watch. `,
     ];
     post = pick(themeIntros) + post;
   }
@@ -213,6 +355,21 @@ const restOpeners = [
   "Not live, but still the best notification you'll get today",
   "Skipping the show but not skipping you",
   "Rest day, but I'm still online somewhere",
+  "Not on but still on your mind, probably",
+  "Day off and feeling myself (quietly)",
+  "No stream tonight but I'm still worth thinking about ✨",
+  "Resting up for tomorrow's chaos",
+  "Not live but still causing trouble in the DMs 💋",
+  "Offline from streaming, never from you",
+  "No show but the thoughts are still dirty 😈",
+  "Rest day but I'm still your favorite distraction",
+  "Not on camera but still on your screen 💜",
+  "Taking the night off but not my standards 💅",
+  "Offline but still the main character 🖤",
+  "No show tonight but I'm still worth missing",
+  "Resting but plotting tomorrow's content ✨",
+  "Not live but still your favorite notification",
+  "Day off but still feeling expensive 💋",
 ];
 
 const restTeasers = [
@@ -236,6 +393,26 @@ const restTeasers = [
   "use this time to save up for me",
   "I'm resting but my standards aren't",
   "I'll be back before you can handle it",
+  "I'm plotting something special for next time ✨",
+  "the wait is part of the fun, trust me",
+  "I'm resting but my mind's in the gutter 😈",
+  "I'm off but I'm still your favorite thought 💜",
+  "I'm recharging so I can be extra next time 💅",
+  "the break is making me more dangerous",
+  "I'm offline but still causing problems 💋",
+  "I'm resting up for my villain era 😈",
+  "I'm off but I'm still worth waiting for ✨",
+  "the anticipation is part of the experience 🖤",
+  "I'm resting but already thinking about tomorrow's outfit",
+  "I'm off but I'm still your problem 💋",
+  "the break is temporary, the obsession is forever 💜",
+  "I'm recharging my brat batteries 😈",
+  "I'm off but I'm still the best thing you'll see today ✨",
+  "I'm resting but my mind's on you 🖤",
+  "the absence is strategic. you'll thank me later 💅",
+  "I'm offline but still worth your attention 💋",
+  "I'm recharging so I can be unforgettable next time ✨",
+  "I'm off but I'm still your favorite notification 💜",
 ];
 
 const restCTAs = [
@@ -257,9 +434,31 @@ const restCTAs = [
   "miss me a little, okay?",
   "use this time to think about what you owe me 💅",
   "write me something nice, I'll need the motivation",
+  "come say hi in the DMs, I'm bored 💋",
+  "tell me what you'd do if I was live right now 😈",
+  "leave something in my tip jar, I'll notice 💜",
+  "go check my last post, I'm still proud of it ✨",
+  "come say hi, I'm still online just not on camera",
+  "tell me what you want to see tomorrow 🖤",
+  "send me a voice note, I'll listen 💌",
+  "go think about me for a bit, I'll wait 💋",
+  "leave me something to wake up to 💜",
+  "come say hi before I go to sleep ✨",
+  "tell me a secret, I'll keep it 🖤",
+  "go plan what you'll tip me tomorrow 💅",
+  "come keep me company even though I'm not on 💋",
+  "send me something that'll make me smile 💌",
+  "go think about what you missed tonight 😈",
+  "leave me something sweet for the morning 💜",
+  "come say hi, I'm in a chatty mood ✨",
+  "tell me what you'd do if I was there 🖤",
+  "go be good. or don't. I'll find out either way 💋",
+  "leave me a message or I'll assume you're thinking about me 💅",
+  "come say hi, I'm lonely but cute 💜",
+  "go dream about me, I'll dream about you ✨",
 ];
 
-const restExtras = ["💌", "🖤", "✨", "💜", "🌙", "😴", "🫦", "", "", "", ""];
+const restExtras = ["💌", "🖤", "✨", "💜", "🌙", "😴", "🫦", "☕", "🛁", "🕯️", "", "", "", "", ""];
 
 // Alternate rest post structures
 const restShortPunchy = [
@@ -270,9 +469,29 @@ const restShortPunchy = [
   "day off. don't forget about me.",
   "offline but still on your mind, probably",
   "no camera tonight. just me, thinking about you 🌙",
-  "resting up. you should too. (but think about me first)",
+  "resting. you should too. (but think about me first)",
   "not on. but never really off your mind 💜",
   "off duty. still dangerous.",
+  "no show. still the main character ✨",
+  "off tonight. don't misbehave without me 🖤",
+  "resting up. you're welcome 💋",
+  "not live. still your problem 💜",
+  "day off. still expensive 💅",
+  "offline. still unforgettable ✨",
+  "no show. still worth waiting for 🖤",
+  "resting. plotting. coming back stronger 💋",
+  "off tonight. don't forget who your favorite is 💜",
+  "not live. still your obsession ✨",
+  "day off. still causing trouble in your head 🖤",
+  "offline. still the best decision you'll make tomorrow 💋",
+  "no show. still worth your attention 💅",
+  "resting. but thinking about you 🌙",
+  "off tonight. still your favorite notification 💜",
+  "not live. still unforgettable ✨",
+  "day off. still dangerous 💋",
+  "offline. still worth the wait 🖤",
+  "no show. still the main event 💅",
+  "resting. but not gone 💜",
 ];
 
 const restQuestionStyle = [
@@ -283,6 +502,24 @@ const restQuestionStyle = [
   "rest day. but hypothetically... what would you tip for? 😈",
   "not live. but what's your fantasy for when I come back? 💌",
   "off tonight — are you gonna behave or should I worry? 💜",
+  "not streaming. but what would you do if I showed up right now? ✨",
+  "day off. but what would you do for me if I was live? 💋",
+  "not live. but what's the first thing you'd say if I was? 🖤",
+  "off tonight. but what would you pay to see me right now? 😈",
+  "rest day. but what would you do if I was in your room? 💜",
+  "not streaming. but what would you do to get my attention? 💅",
+  "off tonight. but what would you tip to see my new outfit? ✨",
+  "not live. but what would you do if I whispered your name? 💋",
+  "day off. but what would you do if I was live right now? 🖤",
+  "not streaming. but what would you do to make me smile? 💜",
+  "off tonight. but what would you do if I sent you a pic? 😈",
+  "rest day. but what would you do if I showed up in your DMs? 💌",
+  "not live. but what would you do if I said your name on camera? 💋",
+  "off tonight. but what would you do if I was feeling bratty? 😈",
+  "day off. but what would you do if I came back early? ✨",
+  "not streaming. but what would you do if I was thinking about you? 💜",
+  "off tonight. but what would you do if I was your problem? 💋",
+  "not live. but what would you do if I was worth the wait? 🖤",
 ];
 
 const restStoryStyle = [
@@ -293,10 +530,69 @@ const restStoryStyle = [
   "just canceled my show and now I feel guilty. come make me feel better 💌",
   "made myself tea, lit a candle, and I'm still your problem tonight 💜",
   "not on camera but still checking my phone for you. don't make it weird 😈",
+  "just got into something cozy and I'm thinking about what I'll wear tomorrow ✨",
+  "watching something trashy, eating snacks, still your favorite 💋",
+  "just took a bath and I'm in my soft era. come say hi 🌙",
+  "just wrote down ideas for tomorrow. you're going to lose your mind 💜",
+  "just had wine, no camera, but still feeling flirty 💌",
+  "just put on a face mask and I'm thinking about you. multitasking 🖤",
+  "just scrolled through my old pics and wow. tomorrow's show is gonna be good ✨",
+  "just made coffee even though it's late. priorities 💋",
+  "just danced around my room with no music. still your problem 💜",
+  "just lit every candle I own. the mood is set for tomorrow 🌙",
+  "just tried on five outfits for tomorrow. you'll see the winner soon 😈",
+  "just got a massage and I'm feeling expensive 💅",
+  "just watched something romantic and now I'm thinking about you 💌",
+  "just put on silk pajamas and I'm still your favorite thought ✨",
+  "just wrote a to-do list and you're on it 💋",
+  "just had the best idea for tomorrow. you're not ready 💜",
+  "just got into bed and I'm still thinking about my fans 🖤",
+  "just made a playlist for tomorrow's show. it's going to be 🔥",
+  "just took a nap and woke up thinking about you 💌",
+  "just put on a face mask and I'm feeling myself 💅",
+  "just had a snack and I'm already planning tomorrow's outfit ✨",
+  "just watched the sunset and I'm thinking about you 🌙",
+  "just got comfy and I'm still your problem 💋",
+];
+
+const restMoodStyle = [
+  "mood: off but obsessed. think of me 💋",
+  "mood: resting but plotting. be ready 🖤",
+  "mood: cozy but dangerous. miss me ✨",
+  "mood: soft but thinking dirty. 💜",
+  "mood: offline but unforgettable 💅",
+  "mood: lazy but expensive 💋",
+  "mood: quiet but causing trouble 🖤",
+  "mood: resting but reckless in my head ✨",
+  "mood: off but still your problem 💜",
+  "mood: soft era but brat energy 💋",
+  "mood: offline but on your mind 🖤",
+  "mood: resting but planning chaos ✨",
+  "mood: cozy but worth the wait 💜",
+  "mood: off but still the main character 💅",
+  "mood: quiet but unforgettable 💋",
+];
+
+const restTeaseStyle = [
+  "I'm off tonight but I'm still the best thing you'll think about 💋",
+  "I'm not live but I'm still worth your attention ✨",
+  "I'm resting but I'm still your favorite distraction 💜",
+  "I'm off but I'm still the main event 🖤",
+  "I'm not on but I'm still worth waiting for 💅",
+  "I'm offline but I'm still your problem 💋",
+  "I'm resting but I'm still unforgettable ✨",
+  "I'm off but I'm still worth the obsession 💜",
+  "I'm not live but I'm still worth the wait 🖤",
+  "I'm offline but I'm still your favorite 💋",
+  "I'm resting but I'm still worth thinking about ✨",
+  "I'm off but I'm still worth the trouble 💜",
+  "I'm not on but I'm still worth the anticipation 🖤",
+  "I'm offline but I'm still worth the hype 💅",
+  "I'm resting but I'm still worth the obsession 💋",
 ];
 
 function generateRestPost(theme?: string): string {
-  const style = pick(['combo', 'combo', 'combo', 'short', 'question', 'story']);
+  const style = pick(['combo', 'combo', 'combo', 'short', 'question', 'story', 'mood', 'tease']);
 
   let post: string;
 
@@ -309,6 +605,12 @@ function generateRestPost(theme?: string): string {
       break;
     case 'story':
       post = pick(restStoryStyle);
+      break;
+    case 'mood':
+      post = pick(restMoodStyle);
+      break;
+    case 'tease':
+      post = pick(restTeaseStyle);
       break;
     default: {
       const opener = pick(restOpeners);
@@ -326,6 +628,9 @@ function generateRestPost(theme?: string): string {
       `Resting, but dreaming about ${theme.toLowerCase()}. `,
       `tomorrow's plan: ${theme.toLowerCase()} 🖤 `,
       `even off the clock, I'm focused on ${theme.toLowerCase()}. `,
+      `plotting ${theme.toLowerCase()} for next time ✨ `,
+      `dreaming about ${theme.toLowerCase()} rn 💜 `,
+      `resting up for ${theme.toLowerCase()} 💋 `,
     ];
     post = pick(themeIntros) + post;
   }
@@ -383,6 +688,16 @@ const greetingWarm = [
   "{name}! I was literally just talking about you.",
   "Well if it isn't {name} 💜",
   "Oh {name}, there you are. I was getting worried.",
+  "{name}, fancy seeing you here 💋",
+  "There's my {name} 🖤",
+  "{name}! I was wondering when you'd show up ✨",
+  "Hey {name}, I've been waiting 💜",
+  "{name}! Look what the cat dragged in 💋",
+  "Oh {name}, there you are. I missed you 🖤",
+  "{name}! I was just about to message you ✨",
+  "Hey {name}, long time no tip 💅",
+  "{name}! I was starting to think you forgot about me 💜",
+  "There's my favorite {name} 💋",
 ];
 
 const recallConnection = [
@@ -401,6 +716,16 @@ const recallConnection = [
   "Something felt off without you there.",
   "I've been saving some attention just for you.",
   "You've been on my mind lately.",
+  "I've missed having you around.",
+  "The shows haven't been the same without you.",
+  "I've been wondering if you'd come back.",
+  "I noticed you were gone and I cared.",
+  "You've been missed, just so you know.",
+  "The room's been quieter without you.",
+  "I've been thinking about our last chat.",
+  "I noticed your absence and it bothered me.",
+  "You've been on my mind more than I'd admit.",
+  "I've been waiting for you to come back.",
 ];
 
 const teaseOrFlirt = [
@@ -424,6 +749,21 @@ const teaseOrFlirt = [
   "The things I've been up to... you're not ready.",
   "I've been having so much fun, it's almost rude you're not here.",
   "I'm basically a different person now — the good kind.",
+  "I've been glowing lately and I want you to see it ✨",
+  "I've been feeling myself and I need an audience 💋",
+  "I've been up to things I can't post about. Come see 🖤",
+  "I've been in my villain era and it's working 💅",
+  "I've been having the best time and you're missing it 💜",
+  "I've been trying new things and I need your approval 👀",
+  "I've been feeling dangerous lately. Come handle it 😈",
+  "I've been extra and unapologetic. You'd love it 💋",
+  "I've been glowing up and I want you to witness it ✨",
+  "I've been in my soft era but still causing trouble 💜",
+  "I've been having so much fun, it's criminal you're not here 🖤",
+  "I've been leveling up and you're missing the best part 💅",
+  "I've been feeling myself and I need you to confirm 💋",
+  "I've been up to things that need an audience 👀",
+  "I've been in my element and you should see it ✨",
 ];
 
 const findomConfidence = [
@@ -441,6 +781,22 @@ const findomConfidence = [
   "I notice who comes back. And who doesn't.",
   "You know how to get my attention. You've done it before.",
   "I'm not keeping score... okay I am. Come fix your number 🖤",
+  "I know you've been thinking about me. Now think about tipping 💋",
+  "You know where to find me when you're ready to be generous 💅",
+  "My favorites know how to show appreciation. You used to be one 💜",
+  "I don't chase, but I do remember who didn't 🖤",
+  "The best way to say 'I'm back' is with a tip 💋",
+  "I know you've been thinking about it. Stop thinking, start tipping 💅",
+  "You know the way back. It involves generosity 💜",
+  "I remember who shows up for me. Make me remember you 🖤",
+  "You know how to make me smile. It's not words 💋",
+  "I notice who supports me. Come back to the list 💅",
+  "The best apology is a generous one 💜",
+  "You know where to find me when you're ready to be sweet 💋",
+  "I remember my favorites. Come remind me why you were one 💅",
+  "The best way to say 'I missed you' is through the screen 💜",
+  "I notice who comes back. And who doesn't. Choose wisely 🖤",
+  "You know how to get my attention. You've done it before 💋",
 ];
 
 const softClose = [
@@ -459,6 +815,21 @@ const softClose = [
   "Come back before I start charging for missing me 😈",
   "Until next time, babe ✨",
   "I'm not going anywhere. But you should come back.",
+  "Come back soon, I'll be worth it 💋",
+  "I'll be here, looking good 💜",
+  "Don't make me wait forever 🖤",
+  "See you soon, I hope ✨",
+  "Come back, I'll make it worth it 💋",
+  "I'll be thinking of you 💜",
+  "Don't be a stranger, babe 🖤",
+  "Come back soon, I miss you ✨",
+  "I'll be here, waiting 💋",
+  "See you soon? 💜",
+  "Come back, I'll be worth it 🖤",
+  "Don't keep me waiting ✨",
+  "I'll be here, looking expensive 💋",
+  "Come back soon, babe 💜",
+  "I'll save you a spot 🖤",
 ];
 
 const midEnergy = [
@@ -467,6 +838,16 @@ const midEnergy = [
   "I've leveled up since you were last here.",
   "The energy's been different lately — in the best way.",
   "I've been having so much fun, it feels wrong you're not here.",
+  "I've been in my element lately and you're missing it.",
+  "Things have been insane here without you.",
+  "I've been glowing and you're not here to see it ✨",
+  "The shows have been next level lately 💋",
+  "I've been extra and you're missing out 💅",
+  "Things have been wild and you should be here for it 🖤",
+  "I've been having the time of my life 💜",
+  "The energy's been unmatched lately ✨",
+  "I've been in my prime and you're not here 💋",
+  "Things have been crazy good without you here 🖤",
 ];
 
 function fillTemplate(template: string, name: string): string {
@@ -497,6 +878,9 @@ export function generateFanMessage(
         " No pressure, just vibes. Come as you are.",
         " I'm actually really easy to talk to, I promise.",
         " Don't be shy — I love a quiet one 🖤",
+        " I'm softer than I look, come find out 💜",
+        " No judgment here, just good vibes ✨",
+        " I'm easy to talk to, trust me 💋",
       ]);
     } else if (noteLower.includes('funny') || noteLower.includes('humor') || noteLower.includes('смеш') || noteLower.includes('шут')) {
       personalTouch = pick([
@@ -504,13 +888,19 @@ export function generateFanMessage(
         " I'm even funnier in person. Come verify.",
         " My humor has upgraded since you were last here.",
         " I've been working on my material. You'll laugh, I guarantee it.",
+        " I've got new material, come be my test audience 💋",
+        " I'm funnier than ever, come verify ✨",
+        " I've been working on my comedy, come laugh with me 💜",
       ]);
     } else if (noteLower.includes('chat') || noteLower.includes('talk') || noteLower.includes('разговор') || noteLower.includes('общ')) {
       personalTouch = pick([
         " I'd love to actually talk with you for once.",
-        " I've been wanting a real conversation. You in?",
         " Let's actually catch up properly next time.",
         " I miss our chats. Come back and tell me everything.",
+        " I've been wanting a real conversation. You in?",
+        " Let's actually talk next time, I miss it 💋",
+        " I've been wanting to catch up properly ✨",
+        " Let's have a real conversation next time 💜",
       ]);
     } else if (noteLower.includes('tip') || noteLower.includes('generous') || noteLower.includes('щедр')) {
       personalTouch = pick([
@@ -518,13 +908,39 @@ export function generateFanMessage(
         " Your generosity hasn't been forgotten 💋",
         " I remember how sweet you've been. Come back for more.",
         " You've always had the best taste 💅",
+        " Your generosity is remembered 💜",
+        " You've always known how to spoil me 💋",
+        " I remember your sweet side ✨",
       ]);
     } else if (noteLower.includes('dom') || noteLower.includes('brat') || noteLower.includes('findom')) {
       personalTouch = pick([
         " I've been extra bratty lately. You'd either love it or fear it 😈",
         " I've been in my brat era and it's only getting worse (better).",
-        " I'm more trouble than ever now. Come handle it.",
         " I've been waiting for someone who can keep up. Sound like you? 💅",
+        " I'm more trouble than ever now. Come handle it.",
+        " I've been extra bratty, come handle me 😈",
+        " I'm in my brat era and it's working 💅",
+        " I've been trouble and I'm not stopping 💋",
+      ]);
+    } else if (noteLower.includes('vanilla') || noteLower.includes('soft') || noteLower.includes('sweet') || noteLower.includes('мягк')) {
+      personalTouch = pick([
+        " I've been in my soft era lately, you'd love it 💜",
+        " I've been feeling extra sweet, come see ✨",
+        " I'm softer than usual lately, come find out 💋",
+        " I've been in my soft girl era, it's working 💜",
+        " I've been extra sweet lately, come see ✨",
+        " I'm in my soft era, you'd love it 💋",
+        " I've been feeling gentle lately 💜",
+      ]);
+    } else if (noteLower.includes('new') || noteLower.includes('новый') || noteLower.includes('first') || noteLower.includes('перв')) {
+      personalTouch = pick([
+        " I'm glad you found me. You won't regret it 💋",
+        " Welcome to the obsession ✨",
+        " I'm glad you're here. Stick around 💜",
+        " You've got good taste, coming here 💅",
+        " I'm glad you found me, you'll stay 💋",
+        " Welcome to the show ✨",
+        " You've got good taste 💜",
       ]);
     } else {
       personalTouch = ` I remember you mentioned ${note.slice(0, 40)} — still thinking about it.`;
@@ -535,42 +951,49 @@ export function generateFanMessage(
   let body = '';
 
   if (isVeryLongGone) {
-    // Very long gone — warm but confident
     const recall = pick(recallConnection);
     const tease = pick(teaseOrFlirt);
     const close = pick(softClose);
     body = `${recall}${personalTouch}\n\n${tease}\n\n${close}`;
   } else if (isLongGone && isHighValue) {
-    // Long gone + high value — findom energy
     const tease = pick(teaseOrFlirt);
     const findom = pick(findomConfidence);
     const close = pick(softClose);
     body = `${tease}${personalTouch}\n\n${findom}\n\n${close}`;
+  } else if (isLongGone && isMediumValue) {
+    const recall = pick(recallConnection);
+    const tease = pick(teaseOrFlirt);
+    const close = pick(softClose);
+    body = `${recall}${personalTouch}\n\n${tease}\n\n${close}`;
   } else if (isLongGone) {
-    // Long gone, regular fan
     const recall = pick(recallConnection);
     const tease = pick(teaseOrFlirt);
     const close = pick(softClose);
     body = `${recall}${personalTouch}\n\n${tease}\n\n${close}`;
   } else if (isRecentGone && isHighValue) {
-    // Recently gone, high value — playful nudge
     const mid = pick(midEnergy);
     const findom = pick(findomConfidence);
     const close = pick(softClose);
     body = `${mid}${personalTouch}\n\n${findom}\n\n${close}`;
   } else if (isRecentGone && isMediumValue) {
-    // Recently gone, medium value — warm tease
+    const mid = pick(midEnergy);
+    const tease = pick(teaseOrFlirt);
+    const close = pick(softClose);
+    body = `${mid}${personalTouch}\n\n${tease}\n\n${close}`;
+  } else if (isRecentGone) {
     const mid = pick(midEnergy);
     const tease = pick(teaseOrFlirt);
     const close = pick(softClose);
     body = `${mid}${personalTouch}\n\n${tease}\n\n${close}`;
   } else if (isHighValue) {
-    // High value, recently active — keep it warm
+    const tease = pick(teaseOrFlirt);
+    const close = pick(softClose);
+    body = `${tease}${personalTouch}\n\n${close}`;
+  } else if (isMediumValue) {
     const tease = pick(teaseOrFlirt);
     const close = pick(softClose);
     body = `${tease}${personalTouch}\n\n${close}`;
   } else {
-    // Default / newer fan
     const tease = pick(teaseOrFlirt);
     const close = pick(softClose);
     body = `${tease}${personalTouch}\n\n${close}`;
