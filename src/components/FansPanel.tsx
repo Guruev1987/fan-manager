@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { generateFanMessage } from '../utils/generator';
 import { copyToClipboard } from '../utils/clipboard';
+import { addToHistory } from '../utils/history';
 
 interface Fan {
   id: string;
@@ -143,6 +144,9 @@ export default function FansPanel() {
     const ds = daysSince(fan.lastDate);
     const message = generateFanMessage(fan.name, fan.platform, fan.total, ds, fan.note);
     setDrafts(prev => ({ ...prev, [fan.id]: message }));
+    
+    // Save to history
+    addToHistory('fan', message, `${fan.name} · ${fan.platform} · $${fan.total}`);
   }
 
   const withDays = fans.map(f => ({ ...f, ds: daysSince(f.lastDate) }));

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { generateTodayPosts } from '../utils/generator';
 import { copyToClipboard } from '../utils/clipboard';
+import { addToHistory } from '../utils/history';
 
 export default function TodayPanel() {
   const [mode, setMode] = useState<'work' | 'rest'>('work');
@@ -21,6 +22,12 @@ export default function TodayPanel() {
   function handleGenerate() {
     const posts = generateTodayPosts(mode, theme.trim() || undefined);
     setVariants(posts);
+    
+    // Save to history
+    posts.forEach(post => {
+      addToHistory('today', post, `${mode === 'work' ? 'Рабочий день' : 'День отдыха'}${theme ? ` · ${theme}` : ''}`);
+    });
+    
     showToast('Готово!');
   }
 

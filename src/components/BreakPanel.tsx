@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { generateBreakPosts, generateBreakReturnPost } from '../utils/generator';
 import { copyToClipboard } from '../utils/clipboard';
+import { addToHistory } from '../utils/history';
 
 export default function BreakPanel() {
   const [duration, setDuration] = useState('');
@@ -22,11 +23,19 @@ export default function BreakPanel() {
   function handleGenerate() {
     const generated = generateBreakPosts(duration.trim(), reason.trim() || undefined);
     setPosts(generated);
+    
+    // Save to history
+    generated.forEach(post => {
+      addToHistory('break', post, `Перерыв${duration ? ` · ${duration}` : ''}${reason ? ` · ${reason}` : ''}`);
+    });
   }
 
   function handleGenerateReturn() {
     const post = generateBreakReturnPost();
     setReturnPost(post);
+    
+    // Save to history
+    addToHistory('break', post, 'Возвращение после перерыва');
   }
 
   return (
