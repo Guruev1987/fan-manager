@@ -21,43 +21,14 @@ export default function App() {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
-  // Hotkeys
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey) {
-        switch (e.key) {
-          case '1':
-            e.preventDefault();
-            setActiveTab('dashboard');
-            break;
-          case '2':
-            e.preventDefault();
-            setActiveTab('today');
-            break;
-          case '3':
-            e.preventDefault();
-            setActiveTab('fans');
-            break;
-          case '4':
-            e.preventDefault();
-            setActiveTab('break');
-            break;
-          case '5':
-            e.preventDefault();
-            setActiveTab('calendar');
-            break;
-          case '6':
-            e.preventDefault();
-            setActiveTab('history');
-            break;
-          case '7':
-            e.preventDefault();
-            setActiveTab('analytics');
-            break;
-          case '8':
-            e.preventDefault();
-            setActiveTab('quickreplies');
-            break;
+        const num = parseInt(e.key);
+        if (num >= 1 && num <= 8) {
+          e.preventDefault();
+          const tabs: Tab[] = ['dashboard', 'today', 'fans', 'break', 'calendar', 'history', 'analytics', 'quickreplies'];
+          setActiveTab(tabs[num - 1]);
         }
       }
     }
@@ -65,38 +36,39 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const tabs: { id: Tab; label: string; shortcut?: string }[] = [
-    { id: 'dashboard', label: 'Главная', shortcut: '1' },
-    { id: 'today', label: 'Сегодня', shortcut: '2' },
-    { id: 'fans', label: 'Фанаты', shortcut: '3' },
-    { id: 'break', label: 'Перерыв', shortcut: '4' },
-    { id: 'calendar', label: 'Календарь', shortcut: '5' },
-    { id: 'history', label: 'История', shortcut: '6' },
-    { id: 'analytics', label: 'Аналитика', shortcut: '7' },
-    { id: 'quickreplies', label: 'Ответы', shortcut: '8' },
+  const tabs: { id: Tab; label: string; icon: string; shortcut: string }[] = [
+    { id: 'dashboard', label: 'Главная', icon: '🏠', shortcut: '1' },
+    { id: 'today', label: 'Сегодня', icon: '✨', shortcut: '2' },
+    { id: 'fans', label: 'Фанаты', icon: '💜', shortcut: '3' },
+    { id: 'break', label: 'Перерыв', icon: '🌙', shortcut: '4' },
+    { id: 'calendar', label: 'Календарь', icon: '📅', shortcut: '5' },
+    { id: 'history', label: 'История', icon: '📚', shortcut: '6' },
+    { id: 'analytics', label: 'Аналитика', icon: '📊', shortcut: '7' },
+    { id: 'quickreplies', label: 'Ответы', icon: '💬', shortcut: '8' },
   ];
 
   return (
-    <div style={{ maxWidth: '820px', margin: '0 auto', padding: '32px 20px 80px' }}>
+    <div style={{ maxWidth: '860px', margin: '0 auto', padding: '32px 20px 80px' }}>
       {/* Header */}
-      <header style={{ marginBottom: '28px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <header className="fade-in" style={{ marginBottom: '32px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <h1 className="font-display" style={{ fontWeight: 600, fontSize: '28px', margin: '0 0 4px', letterSpacing: '-0.01em' }}>
+          <h1 className="font-display gradient-text" style={{ fontWeight: 600, fontSize: '32px', margin: '0 0 6px', letterSpacing: '-0.02em' }}>
             Ассистент
           </h1>
-          <p style={{ color: 'var(--color-fg-muted)', margin: 0, fontSize: '14px' }}>
+          <p style={{ color: 'var(--color-fg-muted)', margin: 0, fontSize: '14px', letterSpacing: '0.01em' }}>
             Черновики постов и подсказки по фанатам
           </p>
         </div>
         <button
           onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          className="icon-hover"
           style={{
             background: 'var(--color-surface2)',
             border: '1px solid var(--color-border)',
             color: 'var(--color-fg)',
-            padding: '8px 12px',
-            borderRadius: '8px',
-            fontSize: '16px',
+            padding: '10px 14px',
+            borderRadius: '10px',
+            fontSize: '18px',
             cursor: 'pointer',
           }}
           title="Переключить тему"
@@ -108,46 +80,52 @@ export default function App() {
       {/* Tabs */}
       <nav style={{ 
         display: 'flex', 
-        gap: '4px', 
+        gap: '2px', 
         borderBottom: '1px solid var(--color-border)', 
-        marginBottom: '28px',
+        marginBottom: '32px',
         overflowX: 'auto',
-        paddingBottom: '2px',
+        paddingBottom: '0',
       }}>
         {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            title={tab.shortcut ? `Ctrl+${tab.shortcut}` : undefined}
+            title={`Ctrl+${tab.shortcut}`}
             style={{
               background: 'none',
               border: 'none',
               borderBottom: activeTab === tab.id ? '2px solid var(--color-accent)' : '2px solid transparent',
               color: activeTab === tab.id ? 'var(--color-fg)' : 'var(--color-fg-muted)',
-              fontSize: '14px',
-              padding: '10px 4px',
-              marginRight: '16px',
+              fontSize: '13px',
+              padding: '12px 6px',
+              marginRight: '18px',
               cursor: 'pointer',
               position: 'relative',
-              top: '1px',
               fontFamily: 'Inter, sans-serif',
               whiteSpace: 'nowrap',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontWeight: activeTab === tab.id ? 500 : 400,
             }}
           >
+            <span style={{ fontSize: '14px' }}>{tab.icon}</span>
             {tab.label}
           </button>
         ))}
       </nav>
 
       {/* Panels */}
-      {activeTab === 'dashboard' && <DashboardPanel />}
-      {activeTab === 'today' && <TodayPanel />}
-      {activeTab === 'fans' && <FansPanel />}
-      {activeTab === 'break' && <BreakPanel />}
-      {activeTab === 'calendar' && <CalendarPanel />}
-      {activeTab === 'history' && <HistoryPanel />}
-      {activeTab === 'analytics' && <AnalyticsPanel />}
-      {activeTab === 'quickreplies' && <QuickRepliesPanel />}
+      <main key={activeTab} className="fade-in">
+        {activeTab === 'dashboard' && <DashboardPanel />}
+        {activeTab === 'today' && <TodayPanel />}
+        {activeTab === 'fans' && <FansPanel />}
+        {activeTab === 'break' && <BreakPanel />}
+        {activeTab === 'calendar' && <CalendarPanel />}
+        {activeTab === 'history' && <HistoryPanel />}
+        {activeTab === 'analytics' && <AnalyticsPanel />}
+        {activeTab === 'quickreplies' && <QuickRepliesPanel />}
+      </main>
     </div>
   );
 }

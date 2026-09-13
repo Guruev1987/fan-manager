@@ -64,68 +64,90 @@ export default function QuickRepliesPanel() {
 
   async function handleCopy(text: string) {
     const ok = await copyToClipboard(text);
-    setToast(ok ? 'Скопировано' : 'Не удалось скопировать');
+    setToast(ok ? '✓ Скопировано' : 'Не удалось скопировать');
     setTimeout(() => setToast(''), 1800);
   }
 
+  const categoryIcons: Record<string, string> = {
+    'Приветствия': '👋',
+    'Комплименты': '💕',
+    'Вопросы': '❓',
+    'Прощания': '👋',
+    'Границы': '🚧',
+    'Продажи': '💰',
+    'Возвращение': '💜',
+  };
+
   return (
     <div className="relative">
-      <div style={{ 
+      <div className="card-hover" style={{ 
         background: 'var(--color-surface)', 
         border: '1px solid var(--color-border)', 
-        borderRadius: '10px', 
-        padding: '20px',
-        marginBottom: '16px'
+        borderRadius: '12px', 
+        padding: '24px',
+        marginBottom: '20px'
       }}>
-        <h2 style={{ fontFamily: 'Fraunces, serif', fontStyle: 'italic', fontWeight: 500, fontSize: '19px', margin: '0 0 16px' }}>
-          Шаблоны быстрых ответов
+        <h2 className="font-display" style={{ fontStyle: 'italic', fontWeight: 500, fontSize: '20px', margin: '0 0 20px' }}>
+          💬 Шаблоны быстрых ответов
         </h2>
 
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           {categories.map(cat => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
+              className="tag"
               style={{
-                padding: '8px 14px',
-                borderRadius: '6px',
+                padding: '8px 16px',
+                borderRadius: '20px',
                 fontSize: '13px',
                 cursor: 'pointer',
-                border: selectedCategory === cat ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+                border: selectedCategory === cat ? '2px solid var(--color-accent)' : '1px solid var(--color-border)',
                 color: selectedCategory === cat ? 'var(--color-fg)' : 'var(--color-fg-muted)',
-                background: selectedCategory === cat ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+                background: selectedCategory === cat ? 'rgba(199,87,123,0.12)' : 'var(--color-surface2)',
+                fontWeight: selectedCategory === cat ? 600 : 400,
               }}
             >
-              {cat === 'all' ? 'Все' : cat}
+              {cat === 'all' ? '📋 Все' : `${categoryIcons[cat] || '📝'} ${cat}`}
             </button>
           ))}
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '12px' }}>
-        {filteredReplies.map(reply => (
-          <div key={reply.id} style={{
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '14px' }}>
+        {filteredReplies.map((reply, i) => (
+          <div key={reply.id} className="card-hover fade-in" style={{
             background: 'var(--color-surface)',
             border: '1px solid var(--color-border)',
-            borderRadius: '8px',
-            padding: '14px 16px',
+            borderRadius: '12px',
+            padding: '18px 20px',
+            animationDelay: `${i * 0.03}s`,
           }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
-              <div>
-                <div style={{ fontSize: '14px', fontWeight: 600, marginBottom: '4px' }}>
-                  {reply.title}
-                </div>
-                <div style={{ fontSize: '11px', color: 'var(--color-fg-muted)' }}>
-                  {reply.category}
-                </div>
+            <div style={{ marginBottom: '12px' }}>
+              <div style={{ fontSize: '15px', fontWeight: 600, marginBottom: '6px' }}>
+                {reply.title}
+              </div>
+              <div style={{ 
+                fontSize: '11px', 
+                color: 'var(--color-fg-muted)',
+                display: 'inline-block',
+                padding: '2px 10px',
+                borderRadius: '20px',
+                background: 'var(--color-surface2)',
+              }}>
+                {categoryIcons[reply.category] || '📝'} {reply.category}
               </div>
             </div>
             <div style={{ 
-              fontSize: '13px', 
-              lineHeight: 1.5, 
+              fontSize: '14px', 
+              lineHeight: 1.6, 
               color: 'var(--color-fg)',
-              marginBottom: '10px',
-              fontStyle: 'italic'
+              marginBottom: '14px',
+              fontStyle: 'italic',
+              padding: '12px 14px',
+              background: 'var(--color-surface2)',
+              borderRadius: '8px',
+              borderLeft: '3px solid var(--color-accent)',
             }}>
               "{reply.text}"
             </div>
@@ -135,14 +157,15 @@ export default function QuickRepliesPanel() {
                 background: 'transparent',
                 border: '1px solid var(--color-border)',
                 color: 'var(--color-fg)',
-                padding: '6px 12px',
-                borderRadius: '6px',
-                fontSize: '12px',
+                padding: '8px 16px',
+                borderRadius: '8px',
+                fontSize: '13px',
                 cursor: 'pointer',
                 width: '100%',
+                fontWeight: 500,
               }}
             >
-              Копировать
+              📋 Копировать
             </button>
           </div>
         ))}
@@ -155,12 +178,15 @@ export default function QuickRepliesPanel() {
           left: '50%',
           transform: 'translateX(-50%)',
           background: 'var(--color-surface2)',
-          border: '1px solid var(--color-accent)',
+          border: '2px solid var(--color-accent)',
           color: 'var(--color-fg)',
-          padding: '10px 18px',
-          borderRadius: '8px',
-          fontSize: '13px',
+          padding: '12px 24px',
+          borderRadius: '10px',
+          fontSize: '14px',
+          fontWeight: 600,
           zIndex: 50,
+          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)',
+          animation: 'toastIn 0.3s ease-out',
         }}>
           {toast}
         </div>

@@ -17,14 +17,13 @@ export default function BreakPanel() {
 
   async function copyText(text: string) {
     const ok = await copyToClipboard(text);
-    showToast(ok ? 'Скопировано' : 'Не удалось скопировать');
+    showToast(ok ? '✓ Скопировано' : 'Не удалось скопировать');
   }
 
   function handleGenerate() {
     const generated = generateBreakPosts(duration.trim(), reason.trim() || undefined);
     setPosts(generated);
     
-    // Save to history
     generated.forEach(post => {
       addToHistory('break', post, `Перерыв${duration ? ` · ${duration}` : ''}${reason ? ` · ${reason}` : ''}`);
     });
@@ -34,18 +33,17 @@ export default function BreakPanel() {
     const post = generateBreakReturnPost();
     setReturnPost(post);
     
-    // Save to history
     addToHistory('break', post, 'Возвращение после перерыва');
   }
 
   return (
     <div className="relative">
-      <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '10px', padding: '20px', marginBottom: '16px' }}>
-        <h2 style={{ fontFamily: 'Fraunces, serif', fontStyle: 'italic', fontWeight: 500, fontSize: '19px', margin: '0 0 14px' }}>
-          Объявление о перерыве
+      <div className="card-hover" style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '24px', marginBottom: '20px' }}>
+        <h2 className="font-display" style={{ fontStyle: 'italic', fontWeight: 500, fontSize: '20px', margin: '0 0 18px' }}>
+          🌙 Объявление о перерыве
         </h2>
 
-        <label style={{ display: 'block', fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '6px' }}>
+        <label style={{ display: 'block', fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '8px', fontWeight: 500 }}>
           Длительность перерыва (необязательно)
         </label>
         <input
@@ -58,14 +56,14 @@ export default function BreakPanel() {
             background: 'var(--color-surface2)',
             border: '1px solid var(--color-border)',
             color: 'var(--color-fg)',
-            padding: '10px 12px',
-            borderRadius: '8px',
+            padding: '12px 14px',
+            borderRadius: '10px',
             fontSize: '14px',
-            marginBottom: '14px',
+            marginBottom: '18px',
           }}
         />
 
-        <label style={{ display: 'block', fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '6px' }}>
+        <label style={{ display: 'block', fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '8px', fontWeight: 500 }}>
           Причина (необязательно)
         </label>
         <input
@@ -78,56 +76,59 @@ export default function BreakPanel() {
             background: 'var(--color-surface2)',
             border: '1px solid var(--color-border)',
             color: 'var(--color-fg)',
-            padding: '10px 12px',
-            borderRadius: '8px',
+            padding: '12px 14px',
+            borderRadius: '10px',
             fontSize: '14px',
-            marginBottom: '14px',
+            marginBottom: '18px',
           }}
         />
 
         <button
           onClick={handleGenerate}
           style={{
-            background: 'var(--color-accent)',
+            background: 'linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dim) 100%)',
             color: '#fff',
             border: 'none',
-            padding: '11px 20px',
-            borderRadius: '8px',
-            fontSize: '14px',
-            fontWeight: 500,
+            padding: '14px 28px',
+            borderRadius: '10px',
+            fontSize: '15px',
+            fontWeight: 600,
             cursor: 'pointer',
+            boxShadow: '0 4px 12px rgba(199, 87, 123, 0.3)',
           }}
         >
-          Сгенерировать варианты
+          🎲 Сгенерировать варианты
         </button>
 
-        <div style={{ marginTop: '16px' }}>
+        <div style={{ marginTop: '20px' }}>
           {posts.map((p, i) => (
-            <div key={i} style={{
+            <div key={i} className="card-hover fade-in" style={{
               background: 'var(--color-surface2)',
               border: '1px solid var(--color-border)',
-              borderRadius: '8px',
-              padding: '14px 16px',
-              marginBottom: '10px',
+              borderRadius: '10px',
+              padding: '16px 18px',
+              marginBottom: '12px',
               fontSize: '14px',
-              lineHeight: 1.5,
+              lineHeight: 1.6,
+              animationDelay: `${i * 0.1}s`,
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
-                <span>{p}</span>
+                <span style={{ flex: 1 }}>{p}</span>
                 <button
                   onClick={() => copyText(p)}
                   style={{
                     background: 'transparent',
                     border: '1px solid var(--color-border)',
                     color: 'var(--color-fg)',
-                    padding: '7px 12px',
+                    padding: '8px 14px',
                     borderRadius: '8px',
                     fontSize: '13px',
                     cursor: 'pointer',
                     flexShrink: 0,
+                    fontWeight: 500,
                   }}
                 >
-                  Копировать
+                  📋 Копировать
                 </button>
               </div>
             </div>
@@ -135,53 +136,55 @@ export default function BreakPanel() {
         </div>
       </div>
 
-      <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '10px', padding: '20px' }}>
-        <h2 style={{ fontFamily: 'Fraunces, serif', fontStyle: 'italic', fontWeight: 500, fontSize: '19px', margin: '0 0 14px' }}>
-          Возвращение после перерыва
+      <div className="card-hover" style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '24px' }}>
+        <h2 className="font-display" style={{ fontStyle: 'italic', fontWeight: 500, fontSize: '20px', margin: '0 0 18px' }}>
+          ✨ Возвращение после перерыва
         </h2>
 
         <button
           onClick={handleGenerateReturn}
           style={{
-            background: 'var(--color-accent)',
+            background: 'linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dim) 100%)',
             color: '#fff',
             border: 'none',
-            padding: '11px 20px',
-            borderRadius: '8px',
-            fontSize: '14px',
-            fontWeight: 500,
+            padding: '14px 28px',
+            borderRadius: '10px',
+            fontSize: '15px',
+            fontWeight: 600,
             cursor: 'pointer',
+            boxShadow: '0 4px 12px rgba(199, 87, 123, 0.3)',
           }}
         >
-          Сгенерировать пост о возвращении
+          🎲 Сгенерировать пост о возвращении
         </button>
 
         {returnPost && (
-          <div style={{
-            marginTop: '16px',
+          <div className="card-hover fade-in" style={{
+            marginTop: '20px',
             background: 'var(--color-surface2)',
             border: '1px solid var(--color-border)',
-            borderRadius: '8px',
-            padding: '14px 16px',
+            borderRadius: '10px',
+            padding: '16px 18px',
             fontSize: '14px',
-            lineHeight: 1.5,
+            lineHeight: 1.6,
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
-              <span>{returnPost}</span>
+              <span style={{ flex: 1 }}>{returnPost}</span>
               <button
                 onClick={() => copyText(returnPost)}
                 style={{
                   background: 'transparent',
                   border: '1px solid var(--color-border)',
                   color: 'var(--color-fg)',
-                  padding: '7px 12px',
+                  padding: '8px 14px',
                   borderRadius: '8px',
                   fontSize: '13px',
                   cursor: 'pointer',
                   flexShrink: 0,
+                  fontWeight: 500,
                 }}
               >
-                Копировать
+                📋 Копировать
               </button>
             </div>
           </div>
@@ -195,12 +198,15 @@ export default function BreakPanel() {
           left: '50%',
           transform: 'translateX(-50%)',
           background: 'var(--color-surface2)',
-          border: '1px solid var(--color-accent)',
+          border: '2px solid var(--color-accent)',
           color: 'var(--color-fg)',
-          padding: '10px 18px',
-          borderRadius: '8px',
-          fontSize: '13px',
+          padding: '12px 24px',
+          borderRadius: '10px',
+          fontSize: '14px',
+          fontWeight: 600,
           zIndex: 50,
+          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)',
+          animation: 'toastIn 0.3s ease-out',
         }}>
           {toast}
         </div>

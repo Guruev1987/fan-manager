@@ -22,7 +22,11 @@ body {
   color: var(--color-fg);
   font-family: 'Inter', sans-serif;
   min-height: 100vh;
-  transition: background 0.3s, color 0.3s;
+  transition: background 0.3s ease, color 0.3s ease;
+  background-image: 
+    radial-gradient(at 20% 0%, rgba(199, 87, 123, 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(201, 162, 75, 0.06) 0px, transparent 50%);
+  background-attachment: fixed;
 }
 
 /* Light theme */
@@ -38,8 +42,15 @@ html[data-theme="light"] {
   --color-gold: #b8922f;
 }
 
+html[data-theme="light"] body {
+  background-image: 
+    radial-gradient(at 20% 0%, rgba(199, 87, 123, 0.05) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(201, 162, 75, 0.04) 0px, transparent 50%);
+}
+
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(0.7);
+  cursor: pointer;
 }
 
 html[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
@@ -50,21 +61,253 @@ html[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
   font-family: 'Fraunces', serif;
 }
 
+/* Smooth transitions for all interactive elements */
+button, a, input, select, textarea {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Input focus effects */
+input:focus, select:focus, textarea:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(199, 87, 123, 0.15);
+}
+
+/* Tab animations */
+nav button {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+nav button:hover {
+  color: var(--color-fg) !important;
+}
+
+/* Fade in animation for content */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Slide in animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Toast animation */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+}
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
   background: var(--color-surface);
+  border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--color-border);
-  border-radius: 4px;
+  border-radius: 5px;
+  transition: background 0.2s;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-fg-muted);
+  background: var(--color-accent);
+}
+
+/* Badge animations */
+.badge {
+  transition: all 0.2s ease;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+}
+
+/* Stat card pulse effect */
+@keyframes subtlePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(199, 87, 123, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(199, 87, 123, 0.1);
+  }
+}
+
+.stat-card {
+  animation: subtlePulse 3s ease-in-out infinite;
+}
+
+/* Priority fan glow */
+.priority-glow {
+  box-shadow: 0 0 0 1px rgba(201, 162, 75, 0.3);
+  transition: box-shadow 0.3s ease;
+}
+
+.priority-glow:hover {
+  box-shadow: 0 0 0 2px rgba(201, 162, 75, 0.5), 0 4px 12px rgba(201, 162, 75, 0.15);
+}
+
+/* Button ripple effect */
+button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s, height 0.4s;
+}
+
+button:active::after {
+  width: 200px;
+  height: 200px;
+}
+
+/* Gradient text for headers */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Decorative separator */
+.separator {
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--color-border) 20%, 
+    var(--color-accent) 50%, 
+    var(--color-border) 80%, 
+    transparent 100%
+  );
+  margin: 24px 0;
+}
+
+/* Glass morphism effect for cards */
+.glass {
+  background: rgba(36, 26, 43, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+html[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* Improved focus states */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Smooth page transitions */
+main {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Icon animations */
+.icon-hover {
+  transition: transform 0.2s ease;
+}
+
+.icon-hover:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Number counter animation */
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.count-up {
+  animation: countUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tag hover effect */
+.tag {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(199, 87, 123, 0.3);
 }

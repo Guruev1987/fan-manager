@@ -17,128 +17,97 @@ export default function TodayPanel() {
 
   async function copyText(text: string) {
     const ok = await copyToClipboard(text);
-    showToast(ok ? 'Скопировано' : 'Не удалось скопировать');
+    showToast(ok ? '✓ Скопировано' : 'Не удалось скопировать');
   }
 
   function handleGenerate() {
     const posts = generateTodayPosts(mode, theme.trim() || undefined, platform || undefined);
     setVariants(posts);
     
-    // Save to history
     const platformLabel = platform ? ` · ${platform}` : '';
     posts.forEach(post => {
       addToHistory('today', post, `${mode === 'work' ? 'Рабочий день' : 'День отдыха'}${platformLabel}${theme ? ` · ${theme}` : ''}`);
     });
     
-    showToast('Готово!');
+    showToast('✓ Готово!');
   }
 
   return (
     <div className="relative">
-      <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '10px', padding: '20px' }}>
-        <h2 className="font-display" style={{ fontStyle: 'italic', fontSize: '19px', marginBottom: '14px', fontWeight: 500 }}>
-          Что сегодня
+      <div className="card-hover" style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '24px' }}>
+        <h2 className="font-display" style={{ fontStyle: 'italic', fontWeight: 500, fontSize: '20px', marginBottom: '18px' }}>
+          ✨ Что сегодня
         </h2>
 
         {/* Mode toggle */}
-        <div style={{ display: 'flex', gap: '10px', marginBottom: '16px' }}>
+        <div style={{ display: 'flex', gap: '10px', marginBottom: '18px' }}>
           <button
             onClick={() => setMode('work')}
             style={{
               flex: 1,
-              padding: '12px',
-              borderRadius: '8px',
+              padding: '14px',
+              borderRadius: '10px',
               fontSize: '14px',
               cursor: 'pointer',
-              border: mode === 'work' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+              border: mode === 'work' ? '2px solid var(--color-accent)' : '1px solid var(--color-border)',
               color: mode === 'work' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
-              background: mode === 'work' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+              background: mode === 'work' ? 'rgba(199,87,123,0.12)' : 'var(--color-surface2)',
+              fontWeight: mode === 'work' ? 600 : 400,
             }}
           >
-            Рабочий день
+            💼 Рабочий день
           </button>
           <button
             onClick={() => setMode('rest')}
             style={{
               flex: 1,
-              padding: '12px',
-              borderRadius: '8px',
+              padding: '14px',
+              borderRadius: '10px',
               fontSize: '14px',
               cursor: 'pointer',
-              border: mode === 'rest' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+              border: mode === 'rest' ? '2px solid var(--color-accent)' : '1px solid var(--color-border)',
               color: mode === 'rest' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
-              background: mode === 'rest' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+              background: mode === 'rest' ? 'rgba(199,87,123,0.12)' : 'var(--color-surface2)',
+              fontWeight: mode === 'rest' ? 600 : 400,
             }}
           >
-            День отдыха
+            🌙 День отдыха
           </button>
         </div>
 
         {/* Platform selector */}
-        <label style={{ display: 'block', fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '6px' }}>
+        <label style={{ display: 'block', fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '8px', fontWeight: 500 }}>
           Площадка (для рабочего дня)
         </label>
-        <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
-          <button
-            onClick={() => setPlatform('')}
-            style={{
-              padding: '8px 14px',
-              borderRadius: '6px',
-              fontSize: '13px',
-              cursor: 'pointer',
-              border: platform === '' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
-              color: platform === '' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
-              background: platform === '' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
-            }}
-          >
-            Любая
-          </button>
-          <button
-            onClick={() => setPlatform('stripchat')}
-            style={{
-              padding: '8px 14px',
-              borderRadius: '6px',
-              fontSize: '13px',
-              cursor: 'pointer',
-              border: platform === 'stripchat' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
-              color: platform === 'stripchat' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
-              background: platform === 'stripchat' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
-            }}
-          >
-            Stripchat
-          </button>
-          <button
-            onClick={() => setPlatform('mfc')}
-            style={{
-              padding: '8px 14px',
-              borderRadius: '6px',
-              fontSize: '13px',
-              cursor: 'pointer',
-              border: platform === 'mfc' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
-              color: platform === 'mfc' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
-              background: platform === 'mfc' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
-            }}
-          >
-            MyFreeCams
-          </button>
-          <button
-            onClick={() => setPlatform('chaturbate')}
-            style={{
-              padding: '8px 14px',
-              borderRadius: '6px',
-              fontSize: '13px',
-              cursor: 'pointer',
-              border: platform === 'chaturbate' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
-              color: platform === 'chaturbate' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
-              background: platform === 'chaturbate' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
-            }}
-          >
-            Chaturbate
-          </button>
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '18px', flexWrap: 'wrap' }}>
+          {[
+            { value: '', label: 'Любая' },
+            { value: 'stripchat', label: 'Stripchat' },
+            { value: 'mfc', label: 'MyFreeCams' },
+            { value: 'chaturbate', label: 'Chaturbate' },
+          ].map(p => (
+            <button
+              key={p.value}
+              onClick={() => setPlatform(p.value)}
+              className="tag"
+              style={{
+                padding: '8px 16px',
+                borderRadius: '20px',
+                fontSize: '13px',
+                cursor: 'pointer',
+                border: platform === p.value ? '2px solid var(--color-accent)' : '1px solid var(--color-border)',
+                color: platform === p.value ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+                background: platform === p.value ? 'rgba(199,87,123,0.12)' : 'var(--color-surface2)',
+                fontWeight: platform === p.value ? 600 : 400,
+              }}
+            >
+              {p.label}
+            </button>
+          ))}
         </div>
 
         {/* Theme input */}
-        <label style={{ display: 'block', fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '6px' }}>
+        <label style={{ display: 'block', fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '8px', fontWeight: 500 }}>
           Тема или цель дня (необязательно)
         </label>
         <input
@@ -151,10 +120,10 @@ export default function TodayPanel() {
             background: 'var(--color-surface2)',
             border: '1px solid var(--color-border)',
             color: 'var(--color-fg)',
-            padding: '10px 12px',
-            borderRadius: '8px',
+            padding: '12px 14px',
+            borderRadius: '10px',
             fontSize: '14px',
-            marginBottom: '14px',
+            marginBottom: '18px',
           }}
         />
 
@@ -162,47 +131,50 @@ export default function TodayPanel() {
         <button
           onClick={handleGenerate}
           style={{
-            background: 'var(--color-accent)',
+            background: 'linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dim) 100%)',
             color: '#fff',
             border: 'none',
-            padding: '11px 20px',
-            borderRadius: '8px',
-            fontSize: '14px',
-            fontWeight: 500,
+            padding: '14px 28px',
+            borderRadius: '10px',
+            fontSize: '15px',
+            fontWeight: 600,
             cursor: 'pointer',
+            boxShadow: '0 4px 12px rgba(199, 87, 123, 0.3)',
           }}
         >
-          Сгенерировать варианты
+          🎲 Сгенерировать варианты
         </button>
 
         {/* Results */}
-        <div style={{ marginTop: '16px' }}>
+        <div style={{ marginTop: '20px' }}>
           {variants.map((v, i) => (
-            <div key={i} style={{
+            <div key={i} className="card-hover fade-in" style={{
               background: 'var(--color-surface2)',
               border: '1px solid var(--color-border)',
-              borderRadius: '8px',
-              padding: '14px 16px',
-              marginBottom: '10px',
+              borderRadius: '10px',
+              padding: '16px 18px',
+              marginBottom: '12px',
               fontSize: '14px',
-              lineHeight: 1.5,
+              lineHeight: 1.6,
+              animationDelay: `${i * 0.1}s`,
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
-                <span>{v}</span>
+                <span style={{ flex: 1 }}>{v}</span>
                 <button
                   onClick={() => copyText(v)}
                   style={{
                     background: 'transparent',
                     border: '1px solid var(--color-border)',
                     color: 'var(--color-fg)',
-                    padding: '7px 12px',
+                    padding: '8px 14px',
                     borderRadius: '8px',
                     fontSize: '13px',
                     cursor: 'pointer',
                     flexShrink: 0,
+                    fontWeight: 500,
                   }}
                 >
-                  Копировать
+                  📋 Копировать
                 </button>
               </div>
             </div>
@@ -218,12 +190,15 @@ export default function TodayPanel() {
           left: '50%',
           transform: 'translateX(-50%)',
           background: 'var(--color-surface2)',
-          border: '1px solid var(--color-accent)',
+          border: '2px solid var(--color-accent)',
           color: 'var(--color-fg)',
-          padding: '10px 18px',
-          borderRadius: '8px',
-          fontSize: '13px',
+          padding: '12px 24px',
+          borderRadius: '10px',
+          fontSize: '14px',
+          fontWeight: 600,
           zIndex: 50,
+          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)',
+          animation: 'toastIn 0.3s ease-out',
         }}>
           {toast}
         </div>
