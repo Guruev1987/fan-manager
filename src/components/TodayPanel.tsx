@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { generateTodayPosts } from '../utils/generator';
+import { copyToClipboard } from '../utils/clipboard';
 
 export default function TodayPanel() {
   const [mode, setMode] = useState<'work' | 'rest'>('work');
@@ -12,8 +13,9 @@ export default function TodayPanel() {
     setTimeout(() => setToast(''), 1800);
   }
 
-  function copyText(text: string) {
-    navigator.clipboard.writeText(text).then(() => showToast('Скопировано')).catch(() => showToast('Не удалось скопировать'));
+  async function copyText(text: string) {
+    const ok = await copyToClipboard(text);
+    showToast(ok ? 'Скопировано' : 'Не удалось скопировать');
   }
 
   function handleGenerate() {

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { generateFanMessage } from '../utils/generator';
+import { copyToClipboard } from '../utils/clipboard';
 
 interface Fan {
   id: string;
@@ -102,8 +103,9 @@ export default function FansPanel() {
     setTimeout(() => setToast(''), 1800);
   }
 
-  function copyText(text: string) {
-    navigator.clipboard.writeText(text).then(() => showToast('Скопировано')).catch(() => showToast('Не удалось скопировать'));
+  async function copyText(text: string) {
+    const ok = await copyToClipboard(text);
+    showToast(ok ? 'Скопировано' : 'Не удалось скопировать');
   }
 
   useEffect(() => {
