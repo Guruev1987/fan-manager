@@ -9,8 +9,9 @@ import AnalyticsPanel from './components/AnalyticsPanel';
 import QuickRepliesPanel from './components/QuickRepliesPanel';
 import DataPanel from './components/DataPanel';
 import RevenuePanel from './components/RevenuePanel';
+import MonthlyStatsPanel from './components/MonthlyStatsPanel';
 
-type Tab = 'dashboard' | 'today' | 'fans' | 'break' | 'calendar' | 'history' | 'analytics' | 'quickreplies' | 'data' | 'revenue';
+type Tab = 'dashboard' | 'today' | 'fans' | 'break' | 'calendar' | 'history' | 'analytics' | 'quickreplies' | 'data' | 'revenue' | 'monthly';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<Tab>('dashboard');
@@ -52,6 +53,7 @@ export default function App() {
     { id: 'quickreplies', label: 'Ответы', shortcut: '8' },
     { id: 'data', label: 'Данные', shortcut: '9' },
     { id: 'revenue', label: 'Доходы', shortcut: '0' },
+    { id: 'monthly', label: 'Месячные', shortcut: '-' },
   ];
 
   return (
@@ -133,6 +135,7 @@ export default function App() {
         {activeTab === 'quickreplies' && <QuickRepliesPanel />}
         {activeTab === 'data' && <DataPanel />}
         {activeTab === 'revenue' && <RevenuePanel />}
+        {activeTab === 'monthly' && <MonthlyStatsPanel />}
       </main>
     </div>
   );
