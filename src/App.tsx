@@ -7,8 +7,9 @@ import CalendarPanel from './components/CalendarPanel';
 import HistoryPanel from './components/HistoryPanel';
 import AnalyticsPanel from './components/AnalyticsPanel';
 import QuickRepliesPanel from './components/QuickRepliesPanel';
+import DataPanel from './components/DataPanel';
 
-type Tab = 'dashboard' | 'today' | 'fans' | 'break' | 'calendar' | 'history' | 'analytics' | 'quickreplies';
+type Tab = 'dashboard' | 'today' | 'fans' | 'break' | 'calendar' | 'history' | 'analytics' | 'quickreplies' | 'data';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<Tab>('dashboard');
@@ -25,9 +26,9 @@ export default function App() {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey) {
         const num = parseInt(e.key);
-        if (num >= 1 && num <= 8) {
+        if (num >= 1 && num <= 9) {
           e.preventDefault();
-          const tabs: Tab[] = ['dashboard', 'today', 'fans', 'break', 'calendar', 'history', 'analytics', 'quickreplies'];
+          const tabs: Tab[] = ['dashboard', 'today', 'fans', 'break', 'calendar', 'history', 'analytics', 'quickreplies', 'data'];
           setActiveTab(tabs[num - 1]);
         }
       }
@@ -45,6 +46,7 @@ export default function App() {
     { id: 'history', label: 'История', shortcut: '6' },
     { id: 'analytics', label: 'Аналитика', shortcut: '7' },
     { id: 'quickreplies', label: 'Ответы', shortcut: '8' },
+    { id: 'data', label: 'Данные', shortcut: '9' },
   ];
 
   return (
@@ -124,6 +126,7 @@ export default function App() {
         {activeTab === 'history' && <HistoryPanel />}
         {activeTab === 'analytics' && <AnalyticsPanel />}
         {activeTab === 'quickreplies' && <QuickRepliesPanel />}
+        {activeTab === 'data' && <DataPanel />}
       </main>
     </div>
   );
