@@ -3,15 +3,13 @@
 @theme {
   --color-bg: #1b1420;
   --color-surface: #241a2b;
-  --color-surface-2: #2d2135;
+  --color-surface2: #2d2135;
   --color-border: #3c2c47;
-  --color-text: #f3e9ec;
-  --color-text-muted: #a995a6;
+  --color-fg: #f3e9ec;
+  --color-fg-muted: #a995a6;
   --color-accent: #c7577b;
   --color-accent-dim: #7d3a52;
   --color-gold: #c9a24b;
-  --font-family-fraunces: 'Fraunces', serif;
-  --font-family-inter: 'Inter', sans-serif;
 }
 
 * {
@@ -21,11 +19,15 @@
 body {
   margin: 0;
   background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-family-inter);
+  color: var(--color-fg);
+  font-family: 'Inter', sans-serif;
   min-height: 100vh;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(0.7);
+}
+
+.font-display {
+  font-family: 'Fraunces', serif;
 }

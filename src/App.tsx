@@ -13,28 +13,36 @@ export default function App() {
   ];
 
   return (
-    <div className="max-w-[820px] mx-auto px-5 pt-8 pb-20">
+    <div style={{ maxWidth: '820px', margin: '0 auto', padding: '32px 20px 80px' }}>
       {/* Header */}
-      <header className="mb-7">
-        <h1 className="font-[Fraunces] font-semibold text-[28px] mb-1 tracking-tight">
+      <header style={{ marginBottom: '28px' }}>
+        <h1 className="font-display" style={{ fontWeight: 600, fontSize: '28px', margin: '0 0 4px', letterSpacing: '-0.01em' }}>
           Ассистент
         </h1>
-        <p className="text-text-muted text-sm m-0">
+        <p style={{ color: 'var(--color-fg-muted)', margin: 0, fontSize: '14px' }}>
           Черновики постов и подсказки по фанатам — ты решаешь, что отправить
         </p>
       </header>
 
       {/* Tabs */}
-      <nav className="flex gap-1 border-b border-border mb-7">
+      <nav style={{ display: 'flex', gap: '4px', borderBottom: '1px solid var(--color-border)', marginBottom: '28px' }}>
         {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`bg-transparent border-none text-[15px] py-2.5 px-1 mr-5 cursor-pointer relative top-[1px] transition-colors ${
-              activeTab === tab.id
-                ? 'text-text border-b-2 border-accent'
-                : 'text-text-muted'
-            }`}
+            style={{
+              background: 'none',
+              border: 'none',
+              borderBottom: activeTab === tab.id ? '2px solid var(--color-accent)' : '2px solid transparent',
+              color: activeTab === tab.id ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+              fontSize: '15px',
+              padding: '10px 4px',
+              marginRight: '20px',
+              cursor: 'pointer',
+              position: 'relative',
+              top: '1px',
+              fontFamily: 'Inter, sans-serif',
+            }}
           >
             {tab.label}
           </button>

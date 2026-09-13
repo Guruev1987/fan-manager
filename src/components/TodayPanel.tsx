@@ -17,43 +17,55 @@ export default function TodayPanel() {
   }
 
   function handleGenerate() {
+    console.log('Generating posts for mode:', mode, 'theme:', theme);
     const posts = generateTodayPosts(mode, theme.trim() || undefined);
+    console.log('Generated posts:', posts);
     setVariants(posts);
   }
 
   return (
     <div className="relative">
-      <div className="bg-surface border border-border rounded-[10px] p-5">
-        <h2 className="font-[Fraunces] font-medium italic text-[19px] mb-3.5 text-text">
+      <div style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '10px', padding: '20px' }}>
+        <h2 className="font-display" style={{ fontStyle: 'italic', fontSize: '19px', marginBottom: '14px', fontWeight: 500 }}>
           Что сегодня
         </h2>
 
         {/* Mode toggle */}
-        <div className="flex gap-2.5 mb-4">
+        <div style={{ display: 'flex', gap: '10px', marginBottom: '16px' }}>
           <button
             onClick={() => setMode('work')}
-            className={`flex-1 py-3 px-3 rounded-lg text-sm cursor-pointer transition-all border ${
-              mode === 'work'
-                ? 'border-accent text-text bg-accent/14'
-                : 'border-border text-text-muted bg-surface-2'
-            }`}
+            style={{
+              flex: 1,
+              padding: '12px',
+              borderRadius: '8px',
+              fontSize: '14px',
+              cursor: 'pointer',
+              border: mode === 'work' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+              color: mode === 'work' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+              background: mode === 'work' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+            }}
           >
             Рабочий день
           </button>
           <button
             onClick={() => setMode('rest')}
-            className={`flex-1 py-3 px-3 rounded-lg text-sm cursor-pointer transition-all border ${
-              mode === 'rest'
-                ? 'border-accent text-text bg-accent/14'
-                : 'border-border text-text-muted bg-surface-2'
-            }`}
+            style={{
+              flex: 1,
+              padding: '12px',
+              borderRadius: '8px',
+              fontSize: '14px',
+              cursor: 'pointer',
+              border: mode === 'rest' ? '1px solid var(--color-accent)' : '1px solid var(--color-border)',
+              color: mode === 'rest' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+              background: mode === 'rest' ? 'rgba(199,87,123,0.14)' : 'var(--color-surface2)',
+            }}
           >
             День отдыха
           </button>
         </div>
 
         {/* Theme input */}
-        <label className="block text-[13px] text-text-muted mb-1.5">
+        <label style={{ display: 'block', fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '6px' }}>
           Тема или цель дня (необязательно)
         </label>
         <input
@@ -61,26 +73,61 @@ export default function TodayPanel() {
           value={theme}
           onChange={e => setTheme(e.target.value)}
           placeholder="например: цель 500 токенов, новая тема..."
-          className="w-full bg-surface-2 border border-border text-text py-2.5 px-3 rounded-lg text-sm mb-3.5 focus:outline-2 focus:outline-accent focus:outline-offset-1"
+          style={{
+            width: '100%',
+            background: 'var(--color-surface2)',
+            border: '1px solid var(--color-border)',
+            color: 'var(--color-fg)',
+            padding: '10px 12px',
+            borderRadius: '8px',
+            fontSize: '14px',
+            marginBottom: '14px',
+          }}
         />
 
         {/* Generate button */}
         <button
           onClick={handleGenerate}
-          className="bg-accent text-white border-none py-2.5 px-5 rounded-lg text-sm font-medium cursor-pointer"
+          style={{
+            background: 'var(--color-accent)',
+            color: '#fff',
+            border: 'none',
+            padding: '11px 20px',
+            borderRadius: '8px',
+            fontSize: '14px',
+            fontWeight: 500,
+            cursor: 'pointer',
+          }}
         >
           Сгенерировать варианты
         </button>
 
         {/* Results */}
-        <div className="mt-4 space-y-2.5">
+        <div style={{ marginTop: '16px' }}>
           {variants.map((v, i) => (
-            <div key={i} className="bg-surface-2 border border-border rounded-lg py-3.5 px-4 text-sm leading-relaxed">
-              <div className="flex justify-between items-start gap-3">
+            <div key={i} style={{
+              background: 'var(--color-surface2)',
+              border: '1px solid var(--color-border)',
+              borderRadius: '8px',
+              padding: '14px 16px',
+              marginBottom: '10px',
+              fontSize: '14px',
+              lineHeight: 1.5,
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
                 <span>{v}</span>
                 <button
                   onClick={() => copyText(v)}
-                  className="bg-transparent border border-border text-text py-1.5 px-3 rounded-lg text-[13px] cursor-pointer shrink-0 hover:bg-surface transition-colors"
+                  style={{
+                    background: 'transparent',
+                    border: '1px solid var(--color-border)',
+                    color: 'var(--color-fg)',
+                    padding: '7px 12px',
+                    borderRadius: '8px',
+                    fontSize: '13px',
+                    cursor: 'pointer',
+                    flexShrink: 0,
+                  }}
                 >
                   Копировать
                 </button>
@@ -92,7 +139,19 @@ export default function TodayPanel() {
 
       {/* Toast */}
       {toast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-surface-2 border border-accent text-text py-2.5 px-4.5 rounded-lg text-[13px] z-50">
+        <div style={{
+          position: 'fixed',
+          bottom: '24px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          background: 'var(--color-surface2)',
+          border: '1px solid var(--color-accent)',
+          color: 'var(--color-fg)',
+          padding: '10px 18px',
+          borderRadius: '8px',
+          fontSize: '13px',
+          zIndex: 50,
+        }}>
           {toast}
         </div>
       )}
