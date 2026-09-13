@@ -8,8 +8,9 @@ import HistoryPanel from './components/HistoryPanel';
 import AnalyticsPanel from './components/AnalyticsPanel';
 import QuickRepliesPanel from './components/QuickRepliesPanel';
 import DataPanel from './components/DataPanel';
+import RevenuePanel from './components/RevenuePanel';
 
-type Tab = 'dashboard' | 'today' | 'fans' | 'break' | 'calendar' | 'history' | 'analytics' | 'quickreplies' | 'data';
+type Tab = 'dashboard' | 'today' | 'fans' | 'break' | 'calendar' | 'history' | 'analytics' | 'quickreplies' | 'data' | 'revenue';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<Tab>('dashboard');
@@ -30,6 +31,9 @@ export default function App() {
           e.preventDefault();
           const tabs: Tab[] = ['dashboard', 'today', 'fans', 'break', 'calendar', 'history', 'analytics', 'quickreplies', 'data'];
           setActiveTab(tabs[num - 1]);
+        } else if (e.key === '0') {
+          e.preventDefault();
+          setActiveTab('revenue');
         }
       }
     }
@@ -47,6 +51,7 @@ export default function App() {
     { id: 'analytics', label: 'Аналитика', shortcut: '7' },
     { id: 'quickreplies', label: 'Ответы', shortcut: '8' },
     { id: 'data', label: 'Данные', shortcut: '9' },
+    { id: 'revenue', label: 'Доходы', shortcut: '0' },
   ];
 
   return (
@@ -127,6 +132,7 @@ export default function App() {
         {activeTab === 'analytics' && <AnalyticsPanel />}
         {activeTab === 'quickreplies' && <QuickRepliesPanel />}
         {activeTab === 'data' && <DataPanel />}
+        {activeTab === 'revenue' && <RevenuePanel />}
       </main>
     </div>
   );
