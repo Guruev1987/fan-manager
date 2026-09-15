@@ -12,10 +12,19 @@ import RevenuePanel from './components/RevenuePanel';
 import MonthlyStatsPanel from './components/MonthlyStatsPanel';
 import PlanningPanel from './components/PlanningPanel';
 
-type Tab = 'dashboard' | 'today' | 'fans' | 'break' | 'calendar' | 'history' | 'analytics' | 'quickreplies' | 'data' | 'revenue' | 'monthly' | 'planning';
+type MainTab = 'dashboard' | 'content' | 'fans' | 'finance' | 'analytics' | 'tools';
+type ContentTab = 'today' | 'break' | 'calendar';
+type FinanceTab = 'revenue' | 'monthly' | 'planning';
+type AnalyticsTab = 'analytics' | 'history';
+type ToolsTab = 'quickreplies' | 'data';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<Tab>('dashboard');
+  const [activeTab, setActiveTab] = useState<MainTab>('dashboard');
+  const [contentSubTab, setContentSubTab] = useState<ContentTab>('today');
+  const [financeSubTab, setFinanceSubTab] = useState<FinanceTab>('revenue');
+  const [analyticsSubTab, setAnalyticsSubTab] = useState<AnalyticsTab>('analytics');
+  const [toolsSubTab, setToolsSubTab] = useState<ToolsTab>('quickreplies');
+  
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     return (localStorage.getItem('theme') as 'dark' | 'light') || 'dark';
   });
@@ -25,17 +34,15 @@ export default function App() {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
+  // Hotkeys
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey) {
         const num = parseInt(e.key);
-        if (num >= 1 && num <= 9) {
+        if (num >= 1 && num <= 6) {
           e.preventDefault();
-          const tabs: Tab[] = ['dashboard', 'today', 'fans', 'break', 'calendar', 'history', 'analytics', 'quickreplies', 'data'];
+          const tabs: MainTab[] = ['dashboard', 'content', 'fans', 'finance', 'analytics', 'tools'];
           setActiveTab(tabs[num - 1]);
-        } else if (e.key === '0') {
-          e.preventDefault();
-          setActiveTab('revenue');
         }
       }
     }
@@ -43,20 +50,251 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const tabs: { id: Tab; label: string; shortcut: string }[] = [
-    { id: 'dashboard', label: 'Главная', shortcut: '1' },
-    { id: 'today', label: 'Сегодня', shortcut: '2' },
-    { id: 'fans', label: 'Фанаты', shortcut: '3' },
-    { id: 'break', label: 'Перерыв', shortcut: '4' },
-    { id: 'calendar', label: 'Календарь', shortcut: '5' },
-    { id: 'history', label: 'История', shortcut: '6' },
-    { id: 'analytics', label: 'Аналитика', shortcut: '7' },
-    { id: 'quickreplies', label: 'Ответы', shortcut: '8' },
-    { id: 'data', label: 'Данные', shortcut: '9' },
-    { id: 'revenue', label: 'Доходы', shortcut: '0' },
-    { id: 'monthly', label: 'Месячные', shortcut: '-' },
-    { id: 'planning', label: 'Планирование', shortcut: '-' },
+  const mainTabs: { id: MainTab; label: string; icon: string; shortcut: string }[] = [
+    { id: 'dashboard', label: 'Главная', icon: '🏠', shortcut: '1' },
+    { id: 'content', label: 'Контент', icon: '✨', shortcut: '2' },
+    { id: 'fans', label: 'Фанаты', icon: '💜', shortcut: '3' },
+    { id: 'finance', label: 'Финансы', icon: '💰', shortcut: '4' },
+    { id: 'analytics', label: 'Аналитика', icon: '📊', shortcut: '5' },
+    { id: 'tools', label: 'Инструменты', icon: '⚙️', shortcut: '6' },
   ];
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'dashboard':
+        return <DashboardPanel />;
+      
+      case 'content':
+        return (
+          <div>
+            {/* Sub-tabs for Content */}
+            <div style={{ 
+              display: 'flex', 
+              gap: '8px', 
+              marginBottom: '24px',
+              borderBottom: '1px solid var(--color-border)',
+              paddingBottom: '12px'
+            }}>
+              <button
+                onClick={() => setContentSubTab('today')}
+                style={{
+                  background: contentSubTab === 'today' ? 'var(--color-accent)' : 'transparent',
+                  color: contentSubTab === 'today' ? '#fff' : 'var(--color-fg-muted)',
+                  border: 'none',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  fontWeight: contentSubTab === 'today' ? 600 : 400,
+                }}
+              >
+                ✨ Сегодня
+              </button>
+              <button
+                onClick={() => setContentSubTab('break')}
+                style={{
+                  background: contentSubTab === 'break' ? 'var(--color-accent)' : 'transparent',
+                  color: contentSubTab === 'break' ? '#fff' : 'var(--color-fg-muted)',
+                  border: 'none',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  fontWeight: contentSubTab === 'break' ? 600 : 400,
+                }}
+              >
+                ☕ Перерыв
+              </button>
+              <button
+                onClick={() => setContentSubTab('calendar')}
+                style={{
+                  background: contentSubTab === 'calendar' ? 'var(--color-accent)' : 'transparent',
+                  color: contentSubTab === 'calendar' ? '#fff' : 'var(--color-fg-muted)',
+                  border: 'none',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  fontWeight: contentSubTab === 'calendar' ? 600 : 400,
+                }}
+              >
+                📅 Календарь
+              </button>
+            </div>
+            
+            {contentSubTab === 'today' && <TodayPanel />}
+            {contentSubTab === 'break' && <BreakPanel />}
+            {contentSubTab === 'calendar' && <CalendarPanel />}
+          </div>
+        );
+      
+      case 'fans':
+        return <FansPanel />;
+      
+      case 'finance':
+        return (
+          <div>
+            {/* Sub-tabs for Finance */}
+            <div style={{ 
+              display: 'flex', 
+              gap: '8px', 
+              marginBottom: '24px',
+              borderBottom: '1px solid var(--color-border)',
+              paddingBottom: '12px'
+            }}>
+              <button
+                onClick={() => setFinanceSubTab('revenue')}
+                style={{
+                  background: financeSubTab === 'revenue' ? 'var(--color-accent)' : 'transparent',
+                  color: financeSubTab === 'revenue' ? '#fff' : 'var(--color-fg-muted)',
+                  border: 'none',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  fontWeight: financeSubTab === 'revenue' ? 600 : 400,
+                }}
+              >
+                💰 Доходы
+              </button>
+              <button
+                onClick={() => setFinanceSubTab('monthly')}
+                style={{
+                  background: financeSubTab === 'monthly' ? 'var(--color-accent)' : 'transparent',
+                  color: financeSubTab === 'monthly' ? '#fff' : 'var(--color-fg-muted)',
+                  border: 'none',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  fontWeight: financeSubTab === 'monthly' ? 600 : 400,
+                }}
+              >
+                📈 Месячные
+              </button>
+              <button
+                onClick={() => setFinanceSubTab('planning')}
+                style={{
+                  background: financeSubTab === 'planning' ? 'var(--color-accent)' : 'transparent',
+                  color: financeSubTab === 'planning' ? '#fff' : 'var(--color-fg-muted)',
+                  border: 'none',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  fontWeight: financeSubTab === 'planning' ? 600 : 400,
+                }}
+              >
+                🎯 Планирование
+              </button>
+            </div>
+            
+            {financeSubTab === 'revenue' && <RevenuePanel />}
+            {financeSubTab === 'monthly' && <MonthlyStatsPanel />}
+            {financeSubTab === 'planning' && <PlanningPanel />}
+          </div>
+        );
+      
+      case 'analytics':
+        return (
+          <div>
+            {/* Sub-tabs for Analytics */}
+            <div style={{ 
+              display: 'flex', 
+              gap: '8px', 
+              marginBottom: '24px',
+              borderBottom: '1px solid var(--color-border)',
+              paddingBottom: '12px'
+            }}>
+              <button
+                onClick={() => setAnalyticsSubTab('analytics')}
+                style={{
+                  background: analyticsSubTab === 'analytics' ? 'var(--color-accent)' : 'transparent',
+                  color: analyticsSubTab === 'analytics' ? '#fff' : 'var(--color-fg-muted)',
+                  border: 'none',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  fontWeight: analyticsSubTab === 'analytics' ? 600 : 400,
+                }}
+              >
+                📊 Аналитика
+              </button>
+              <button
+                onClick={() => setAnalyticsSubTab('history')}
+                style={{
+                  background: analyticsSubTab === 'history' ? 'var(--color-accent)' : 'transparent',
+                  color: analyticsSubTab === 'history' ? '#fff' : 'var(--color-fg-muted)',
+                  border: 'none',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  fontWeight: analyticsSubTab === 'history' ? 600 : 400,
+                }}
+              >
+                📜 История
+              </button>
+            </div>
+            
+            {analyticsSubTab === 'analytics' && <AnalyticsPanel />}
+            {analyticsSubTab === 'history' && <HistoryPanel />}
+          </div>
+        );
+      
+      case 'tools':
+        return (
+          <div>
+            {/* Sub-tabs for Tools */}
+            <div style={{ 
+              display: 'flex', 
+              gap: '8px', 
+              marginBottom: '24px',
+              borderBottom: '1px solid var(--color-border)',
+              paddingBottom: '12px'
+            }}>
+              <button
+                onClick={() => setToolsSubTab('quickreplies')}
+                style={{
+                  background: toolsSubTab === 'quickreplies' ? 'var(--color-accent)' : 'transparent',
+                  color: toolsSubTab === 'quickreplies' ? '#fff' : 'var(--color-fg-muted)',
+                  border: 'none',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  fontWeight: toolsSubTab === 'quickreplies' ? 600 : 400,
+                }}
+              >
+                💬 Ответы
+              </button>
+              <button
+                onClick={() => setToolsSubTab('data')}
+                style={{
+                  background: toolsSubTab === 'data' ? 'var(--color-accent)' : 'transparent',
+                  color: toolsSubTab === 'data' ? '#fff' : 'var(--color-fg-muted)',
+                  border: 'none',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                  fontWeight: toolsSubTab === 'data' ? 600 : 400,
+                }}
+              >
+                💾 Данные
+              </button>
+            </div>
+            
+            {toolsSubTab === 'quickreplies' && <QuickRepliesPanel />}
+            {toolsSubTab === 'data' && <DataPanel />}
+          </div>
+        );
+      
+      default:
+        return <DashboardPanel />;
+    }
+  };
 
   return (
     <div style={{ maxWidth: '860px', margin: '0 auto', padding: '32px 20px 80px' }}>
@@ -67,7 +305,7 @@ export default function App() {
             Ассистент
           </h1>
           <p style={{ color: 'var(--color-fg-muted)', margin: 0, fontSize: '14px', letterSpacing: '0.01em' }}>
-            Черновики постов и подсказки по фанатам
+            Управление контентом и фанатами
           </p>
         </div>
         <button
@@ -88,16 +326,16 @@ export default function App() {
         </button>
       </header>
 
-      {/* Tabs */}
+      {/* Main Navigation */}
       <nav style={{ 
         display: 'flex', 
-        gap: '2px', 
-        borderBottom: '1px solid var(--color-border)', 
+        gap: '4px', 
+        borderBottom: '2px solid var(--color-border)', 
         marginBottom: '32px',
         overflowX: 'auto',
         paddingBottom: '0',
       }}>
-        {tabs.map(tab => (
+        {mainTabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
@@ -105,40 +343,31 @@ export default function App() {
             style={{
               background: 'none',
               border: 'none',
-              borderBottom: activeTab === tab.id ? '2px solid var(--color-accent)' : '2px solid transparent',
+              borderBottom: activeTab === tab.id ? '3px solid var(--color-accent)' : '3px solid transparent',
               color: activeTab === tab.id ? 'var(--color-fg)' : 'var(--color-fg-muted)',
-              fontSize: '13px',
-              padding: '12px 6px',
-              marginRight: '18px',
+              fontSize: '14px',
+              padding: '14px 8px',
+              marginRight: '20px',
               cursor: 'pointer',
               position: 'relative',
               fontFamily: 'Inter, sans-serif',
               whiteSpace: 'nowrap',
               display: 'flex',
               alignItems: 'center',
-              gap: '6px',
-              fontWeight: activeTab === tab.id ? 500 : 400,
+              gap: '8px',
+              fontWeight: activeTab === tab.id ? 600 : 400,
+              transition: 'all 0.2s ease',
             }}
           >
+            <span style={{ fontSize: '18px' }}>{tab.icon}</span>
             {tab.label}
           </button>
         ))}
       </nav>
 
-      {/* Panels */}
+      {/* Content */}
       <main key={activeTab} className="fade-in">
-        {activeTab === 'dashboard' && <DashboardPanel />}
-        {activeTab === 'today' && <TodayPanel />}
-        {activeTab === 'fans' && <FansPanel />}
-        {activeTab === 'break' && <BreakPanel />}
-        {activeTab === 'calendar' && <CalendarPanel />}
-        {activeTab === 'history' && <HistoryPanel />}
-        {activeTab === 'analytics' && <AnalyticsPanel />}
-        {activeTab === 'quickreplies' && <QuickRepliesPanel />}
-        {activeTab === 'data' && <DataPanel />}
-        {activeTab === 'revenue' && <RevenuePanel />}
-        {activeTab === 'monthly' && <MonthlyStatsPanel />}
-        {activeTab === 'planning' && <PlanningPanel />}
+        {renderContent()}
       </main>
     </div>
   );
