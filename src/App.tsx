@@ -3,6 +3,7 @@ import { Mode, Platform, Message, Settings } from './types';
 import { loadMessages, saveMessages, loadMode, saveMode, loadLastUsed, markAsUsed } from './utils/storage';
 import { loadSettings, determineMode, getNextStream, formatTimeUntil } from './utils/schedule';
 import { createInitialMessages } from './utils/initialMessages';
+import { copyToClipboard } from './utils/clipboard';
 import LiveDashboard from './components/LiveDashboard';
 import BeforeStreamPanel from './components/BeforeStreamPanel';
 import OfflinePanel from './components/OfflinePanel';
@@ -47,13 +48,13 @@ export default function App() {
   };
 
   const handleCopy = async (text: string, messageId?: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
+    const success = await copyToClipboard(text);
+    if (success) {
       showToast('✓ Copied');
       if (messageId) {
         markAsUsed(messageId);
       }
-    } catch (err) {
+    } else {
       showToast('✗ Failed to copy');
     }
   };
