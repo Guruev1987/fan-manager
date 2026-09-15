@@ -59,93 +59,208 @@ export function createInitialMessages(): Message[] {
     { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'Oh {name}! My favorite distraction 😈', tags: ['playful'], favorite: false, enabled: true },
     { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'Hey {name}! You always brighten my day 💜', tags: ['warm'], favorite: false, enabled: true },
     
-    // Compliment response
+    // Compliment response (15 variants)
     { category: 'compliment_response', platform: 'all', mode: 'live', text: 'Aww you\'re making me blush 🙈💋', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'compliment_response', platform: 'all', mode: 'live', text: 'Stop it! You\'re too sweet 💜', tags: ['warm'], favorite: false, enabled: true },
     { category: 'compliment_response', platform: 'all', mode: 'live', text: 'Takes one to know one babe 😏', tags: ['flirty'], favorite: false, enabled: true },
     { category: 'compliment_response', platform: 'all', mode: 'live', text: 'You always know what to say ✨', tags: ['warm'], favorite: false, enabled: true },
     { category: 'compliment_response', platform: 'all', mode: 'live', text: 'Oh stop it... but thank you babe 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'compliment_response', platform: 'all', mode: 'live', text: 'You\'re going to make me confident 😈', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'compliment_response', platform: 'all', mode: 'live', text: 'That\'s so sweet of you babe 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'compliment_response', platform: 'all', mode: 'live', text: 'You just made my whole night ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'compliment_response', platform: 'all', mode: 'live', text: 'Oh babe, you\'re too kind 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'compliment_response', platform: 'all', mode: 'live', text: 'I must be doing something right to have you here 😏', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'compliment_response', platform: 'all', mode: 'live', text: 'You\'re making it hard to stay focused babe 💜', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'compliment_response', platform: 'all', mode: 'live', text: 'Aww thank you! You\'re the sweetest ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'compliment_response', platform: 'all', mode: 'live', text: 'Stop, you\'re going to make me smile too much 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'compliment_response', platform: 'all', mode: 'live', text: 'You really think so? Come closer and see for yourself 😈', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'compliment_response', platform: 'all', mode: 'live', text: 'That means so much coming from you 💜', tags: ['warm'], favorite: false, enabled: true },
     
-    // Teasing/flirty
+    // Teasing/flirty (15 variants)
     { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'You\'re making it hard to focus babe 😏', tags: ['flirty'], favorite: false, enabled: true },
     { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'If you only knew what I\'m thinking right now... 💋', tags: ['flirty'], favorite: false, enabled: true },
     { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'Come a little closer... I have a secret 😏', tags: ['flirty'], favorite: false, enabled: true },
     { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'I\'m feeling dangerous tonight babe 💜', tags: ['flirty'], favorite: false, enabled: true },
     { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'You think you can handle me? 😏💋', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'I bet I can make you blush first 😈', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'Wanna know what I\'m wearing underneath? 💋', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'You\'re trouble... I like that 😏', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'Keep looking at me like that and see what happens 💜', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'I have a feeling you\'re full of surprises 😈', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'You\'re playing with fire babe 💋', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'I dare you to tip and see what happens 😏', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'You\'re making me want to misbehave 💜', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'Come on, don\'t be shy... show me what you\'ve got 😈', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'teasing_flirty', platform: 'all', mode: 'live', text: 'I can tell you\'re enjoying this 💋', tags: ['flirty'], favorite: false, enabled: true },
     
-    // Conversation continuation
+    // Conversation continuation (15 variants)
     { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'So what else is on your mind babe? 💜', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'Tell me more... I\'m listening 💋', tags: ['warm'], favorite: false, enabled: true },
     { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'And then what happened? 😏', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'I love hearing about your day babe ✨', tags: ['warm'], favorite: false, enabled: true },
     { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'Keep going... you have my full attention 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'Oh really? Tell me everything 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'I\'m all ears babe, go on ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'That\'s interesting! What else? 💜', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'You have my undivided attention babe 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'Don\'t stop now, I want to hear more 😏', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'So what\'s the story there? ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'I\'m hooked babe, keep going 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'That\'s so interesting! Tell me more 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'You\'re full of surprises babe ✨', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'conversation_continuation', platform: 'all', mode: 'live', text: 'I could listen to you all day 💜', tags: ['warm'], favorite: false, enabled: true },
     
-    // Tip reaction
+    // Tip reaction (20 variants)
     { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'OMG thank you so much babe! 💋💜', tags: ['warm'], favorite: false, enabled: true },
     { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'You just made my day! Thank you ✨', tags: ['warm'], favorite: false, enabled: true },
     { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Aww babe you\'re too generous 💜', tags: ['warm'], favorite: false, enabled: true },
     { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Thank you so much! You\'re amazing 💋', tags: ['warm'], favorite: false, enabled: true },
     { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Wow! Thank you babe, I appreciate it ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Oh my god {name}! You\'re the best 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Thank you babe! That was so sweet of you 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'You just made me smile so big ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Aww babe! You always know how to spoil me 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Thank you so much! You\'re my favorite 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'OMG! That was unexpected and amazing ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'You\'re too good to me babe 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Thank you! I\'m blushing right now 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Wow babe! You just made my night ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Aww thank you! You\'re so generous 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'You\'re amazing! Thank you so much 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Oh babe! That was so sweet of you ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Thank you! You just made me so happy 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'Wow! I\'m speechless babe 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'tip_reaction', platform: 'all', mode: 'live', text: 'You\'re the best! Thank you so much ✨', tags: ['warm'], favorite: false, enabled: true },
     
-    // Public chat
+    // Public chat (15 variants)
     { category: 'public_chat', platform: 'all', mode: 'live', text: 'How\'s everyone doing tonight? 💜', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'public_chat', platform: 'all', mode: 'live', text: 'What\'s on your minds tonight babe? ✨', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'public_chat', platform: 'all', mode: 'live', text: 'Anyone have a good story to share? 💋', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'public_chat', platform: 'all', mode: 'live', text: 'I love this chat! You guys are the best 💜', tags: ['warm'], favorite: false, enabled: true },
     { category: 'public_chat', platform: 'all', mode: 'live', text: 'Let\'s keep this energy going babe ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'public_chat', platform: 'all', mode: 'live', text: 'Who\'s new here? Say hi! 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'public_chat', platform: 'all', mode: 'live', text: 'What\'s everyone up to tonight? 💜', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'public_chat', platform: 'all', mode: 'live', text: 'This room is getting lively! ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'public_chat', platform: 'all', mode: 'live', text: 'I love chatting with you all 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'public_chat', platform: 'all', mode: 'live', text: 'Anyone want to play a game? 😏', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'public_chat', platform: 'all', mode: 'live', text: 'You guys make my day so much better 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'public_chat', platform: 'all', mode: 'live', text: 'What\'s the vibe tonight babe? ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'public_chat', platform: 'all', mode: 'live', text: 'I\'m having so much fun with you all 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'public_chat', platform: 'all', mode: 'live', text: 'Don\'t be shy, say hi in the chat 💜', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'public_chat', platform: 'all', mode: 'live', text: 'This is why I love doing this ✨', tags: ['warm'], favorite: false, enabled: true },
     
-    // Goodbye
+    // Goodbye (15 variants)
     { category: 'goodbye', platform: 'all', mode: 'live', text: 'Bye babe! Come back soon 💋', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'goodbye', platform: 'all', mode: 'live', text: 'See you next time babe! 💜', tags: ['warm'], favorite: false, enabled: true },
     { category: 'goodbye', platform: 'all', mode: 'live', text: 'Take care babe! Don\'t be a stranger ✨', tags: ['warm'], favorite: false, enabled: true },
     { category: 'goodbye', platform: 'all', mode: 'live', text: 'Bye for now! I\'ll miss you 💋', tags: ['warm'], favorite: false, enabled: true },
     { category: 'goodbye', platform: 'all', mode: 'live', text: 'Catch you later babe! 💜', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'goodbye', platform: 'all', mode: 'live', text: 'Leaving already? Come back soon babe ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'goodbye', platform: 'all', mode: 'live', text: 'Bye babe! You made my night 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'goodbye', platform: 'all', mode: 'live', text: 'See you soon babe! 💜', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'goodbye', platform: 'all', mode: 'live', text: 'Take care! I\'ll be here when you get back ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'goodbye', platform: 'all', mode: 'live', text: 'Bye babe! Dream of me 💋', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'goodbye', platform: 'all', mode: 'live', text: 'Catch you next time babe! 💜', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'goodbye', platform: 'all', mode: 'live', text: 'Bye for now! Come back soon babe ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'goodbye', platform: 'all', mode: 'live', text: 'See you later babe! 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'goodbye', platform: 'all', mode: 'live', text: 'Take care babe! I\'ll miss you 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'goodbye', platform: 'all', mode: 'live', text: 'Bye babe! You\'re the best ✨', tags: ['warm'], favorite: false, enabled: true },
     
-    // Be right back
+    // Be right back (10 variants)
     { category: 'be_right_back', platform: 'all', mode: 'live', text: 'Be right back babe! Don\'t go anywhere 💋', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'be_right_back', platform: 'all', mode: 'live', text: 'Quick break! I\'ll be right back 💜', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'be_right_back', platform: 'all', mode: 'live', text: 'Give me a sec babe ✨', tags: ['casual'], favorite: false, enabled: true },
     { category: 'be_right_back', platform: 'all', mode: 'live', text: 'BRB! Save me a seat 💋', tags: ['playful'], favorite: false, enabled: true },
     { category: 'be_right_back', platform: 'all', mode: 'live', text: 'One sec babe! 💜', tags: ['casual'], favorite: false, enabled: true },
+    { category: 'be_right_back', platform: 'all', mode: 'live', text: 'Be right back! Don\'t miss me too much 💋', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'be_right_back', platform: 'all', mode: 'live', text: 'Quick break babe! Back in a sec ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'be_right_back', platform: 'all', mode: 'live', text: 'BRB! Grabbing a drink 💜', tags: ['casual'], favorite: false, enabled: true },
+    { category: 'be_right_back', platform: 'all', mode: 'live', text: 'One moment babe! 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'be_right_back', platform: 'all', mode: 'live', text: 'Be right back! Stay naughty 💜', tags: ['flirty'], favorite: false, enabled: true },
     
-    // Stream ending
+    // Stream ending (10 variants)
     { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Alright babe, I\'m wrapping up soon 💋', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Last few minutes with you babe 💜', tags: ['warm'], favorite: false, enabled: true },
     { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Going to wrap up soon! Thanks for hanging out ✨', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Almost time to go babe 💋', tags: ['warm'], favorite: false, enabled: true },
     { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Last call babe! 💜', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Wrapping up soon! Make it count ✨', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Almost time to say goodbye babe 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Last few minutes! Don\'t be shy 💜', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Ending soon babe! Thanks for everything ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Final call babe! 💋', tags: ['friendly'], favorite: false, enabled: true },
     
     // === BEFORE STREAM MODE ===
     
-    // Next stream
+    // Next stream (15 variants)
     { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'Going live soon babe! 💋', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'Starting in a few minutes! Don\'t miss it ✨', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'About to go live babe 💜', tags: ['warm'], favorite: false, enabled: true },
     { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'Getting ready to stream! See you soon 💋', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'Live in a few! Come hang out ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'Going live in 10 minutes! Be there 💜', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'About to start babe! Don\'t be late 💋', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'Streaming soon! Got something special planned ✨', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'Going live! Come keep me company 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'Starting my show babe! 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'Live in 5 minutes! Get ready ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'About to go on! See you there 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'Going live soon! You won\'t want to miss this 💋', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'Streaming in a bit babe! ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'next_stream', platform: 'all', mode: 'before_stream', text: 'Almost showtime! Be there 💜', tags: ['friendly'], favorite: false, enabled: true },
     
     // === OFFLINE MODE ===
     
-    // Missed you
+    // Missed you (15 variants)
     { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Hey {name}! It\'s been a while 💜 Missed you', tags: ['warm'], favorite: false, enabled: true },
     { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Hey babe! Haven\'t seen you in a bit ✨', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Where have you been {name}? 💋', tags: ['playful'], favorite: false, enabled: true },
     { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Hey! Been thinking about you 💜', tags: ['warm'], favorite: false, enabled: true },
     { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Long time no see babe ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Hey {name}! You\'ve been missed 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Haven\'t seen you around lately babe 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Hey! Where have you been hiding? ✨', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Missed your face {name} 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Hey babe! It\'s been too long 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Where\'d you go {name}? ✨', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Hey! Been wondering about you 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Long time no chat babe 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Hey {name}! Come back soon ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'missed_you', platform: 'all', mode: 'offline', text: 'Missed you babe! 💜', tags: ['warm'], favorite: false, enabled: true },
     
-    // After stream
+    // After stream (15 variants)
     { category: 'after_stream', platform: 'all', mode: 'offline', text: 'Thanks for hanging out babe! 💋', tags: ['warm'], favorite: false, enabled: true },
     { category: 'after_stream', platform: 'all', mode: 'offline', text: 'Had so much fun tonight! See you next time 💜', tags: ['warm'], favorite: false, enabled: true },
     { category: 'after_stream', platform: 'all', mode: 'offline', text: 'You made my night babe ✨', tags: ['warm'], favorite: false, enabled: true },
     { category: 'after_stream', platform: 'all', mode: 'offline', text: 'Thanks for coming babe! 💋', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'after_stream', platform: 'all', mode: 'offline', text: 'Until next time babe 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'after_stream', platform: 'all', mode: 'offline', text: 'That was amazing! Thanks for being here ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'after_stream', platform: 'all', mode: 'offline', text: 'You\'re the best babe! See you soon 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'after_stream', platform: 'all', mode: 'offline', text: 'Loved having you in my room 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'after_stream', platform: 'all', mode: 'offline', text: 'Thanks for everything babe! ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'after_stream', platform: 'all', mode: 'offline', text: 'You made tonight special 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'after_stream', platform: 'all', mode: 'offline', text: 'Can\'t wait for next time babe 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'after_stream', platform: 'all', mode: 'offline', text: 'Thanks for staying till the end ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'after_stream', platform: 'all', mode: 'offline', text: 'You\'re amazing babe! 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'after_stream', platform: 'all', mode: 'offline', text: 'Had a blast with you tonight 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'after_stream', platform: 'all', mode: 'offline', text: 'See you next stream babe! ✨', tags: ['friendly'], favorite: false, enabled: true },
     
-    // Re-engagement
+    // Re-engagement (15 variants)
     { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Hey {name}! I\'ll be online again {next_stream} 💋', tags: ['friendly'], favorite: false, enabled: true },
     { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Missed you babe! Come see me {next_stream} 💜', tags: ['warm'], favorite: false, enabled: true },
     { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Hey! Got something special for {next_stream} ✨', tags: ['playful'], favorite: false, enabled: true },
     { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Haven\'t seen you in a while! Come back {next_stream} 💋', tags: ['warm'], favorite: false, enabled: true },
     { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Hey babe! Would love to see you {next_stream} 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Hey {name}! Planning a special stream {next_stream} 💋', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Come hang out with me {next_stream} ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Hey! Got a new show planned {next_stream} 💜', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Been a while {name}! Come see what\'s new 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Hey babe! You\'ll love what I have planned 💋', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Missing you! Come back soon babe ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Hey! Got a special surprise for {next_stream} 💜', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Come back babe! I\'ve been thinking about you 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Hey {name}! Something exciting coming {next_stream} ✨', tags: ['playful'], favorite: false, enabled: true },
+    { category: 're_engagement', platform: 'all', mode: 'offline', text: 'Would love to see you again babe 💜', tags: ['warm'], favorite: false, enabled: true },
   ];
   
   return templates.map(t => ({
