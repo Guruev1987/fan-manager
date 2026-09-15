@@ -1,374 +1,289 @@
 import { useState, useEffect } from 'react';
-import DashboardPanel from './components/DashboardPanel';
-import TodayPanel from './components/TodayPanel';
-import FansPanel from './components/FansPanel';
-import BreakPanel from './components/BreakPanel';
-import CalendarPanel from './components/CalendarPanel';
-import HistoryPanel from './components/HistoryPanel';
-import AnalyticsPanel from './components/AnalyticsPanel';
-import QuickRepliesPanel from './components/QuickRepliesPanel';
-import DataPanel from './components/DataPanel';
-import RevenuePanel from './components/RevenuePanel';
-import MonthlyStatsPanel from './components/MonthlyStatsPanel';
-import PlanningPanel from './components/PlanningPanel';
-
-type MainTab = 'dashboard' | 'content' | 'fans' | 'finance' | 'analytics' | 'tools';
-type ContentTab = 'today' | 'break' | 'calendar';
-type FinanceTab = 'revenue' | 'monthly' | 'planning';
-type AnalyticsTab = 'analytics' | 'history';
-type ToolsTab = 'quickreplies' | 'data';
+import { Mode, Platform, Message, Settings } from './types';
+import { loadMessages, saveMessages, loadMode, saveMode, loadLastUsed, markAsUsed } from './utils/storage';
+import { loadSettings, determineMode, getNextStream, formatTimeUntil } from './utils/schedule';
+import { createInitialMessages } from './utils/initialMessages';
+import LiveDashboard from './components/LiveDashboard';
+import BeforeStreamPanel from './components/BeforeStreamPanel';
+import OfflinePanel from './components/OfflinePanel';
+import SettingsPanel from './components/SettingsPanel';
+import FavoritesPanel from './components/FavoritesPanel';
+import TemplatesPanel from './components/TemplatesPanel';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<MainTab>('dashboard');
-  const [contentSubTab, setContentSubTab] = useState<ContentTab>('today');
-  const [financeSubTab, setFinanceSubTab] = useState<FinanceTab>('revenue');
-  const [analyticsSubTab, setAnalyticsSubTab] = useState<AnalyticsTab>('analytics');
-  const [toolsSubTab, setToolsSubTab] = useState<ToolsTab>('quickreplies');
-  
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    return (localStorage.getItem('theme') as 'dark' | 'light') || 'dark';
+  const [mode, setMode] = useState<Mode>(() => {
+    const saved = loadMode() as Mode;
+    return saved || 'offline';
   });
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [settings, setSettings] = useState<Settings>(() => loadSettings());
+  const [showSettings, setShowSettings] = useState(false);
+  const [showFavorites, setShowFavorites] = useState(false);
+  const [showTemplates, setShowTemplates] = useState(false);
+  const [toast, setToast] = useState('');
 
+  // Initialize messages
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-  }, [theme]);
-
-  // Hotkeys
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.ctrlKey || e.metaKey) {
-        const num = parseInt(e.key);
-        if (num >= 1 && num <= 6) {
-          e.preventDefault();
-          const tabs: MainTab[] = ['dashboard', 'content', 'fans', 'finance', 'analytics', 'tools'];
-          setActiveTab(tabs[num - 1]);
-        }
-      }
+    const saved = loadMessages();
+    if (saved.length === 0) {
+      const initial = createInitialMessages();
+      setMessages(initial);
+      saveMessages(initial);
+    } else {
+      setMessages(saved);
     }
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const mainTabs: { id: MainTab; label: string; icon: string; shortcut: string }[] = [
-    { id: 'dashboard', label: 'Главная', icon: '🏠', shortcut: '1' },
-    { id: 'content', label: 'Контент', icon: '✨', shortcut: '2' },
-    { id: 'fans', label: 'Фанаты', icon: '💜', shortcut: '3' },
-    { id: 'finance', label: 'Финансы', icon: '💰', shortcut: '4' },
-    { id: 'analytics', label: 'Аналитика', icon: '📊', shortcut: '5' },
-    { id: 'tools', label: 'Инструменты', icon: '⚙️', shortcut: '6' },
-  ];
+  // Auto-determine mode based on schedule
+  useEffect(() => {
+    const autoMode = determineMode(settings.schedule);
+    setMode(autoMode);
+    saveMode(autoMode);
+  }, [settings.schedule]);
 
-  const renderContent = () => {
-    switch (activeTab) {
-      case 'dashboard':
-        return <DashboardPanel />;
-      
-      case 'content':
-        return (
-          <div>
-            {/* Sub-tabs for Content */}
-            <div style={{ 
-              display: 'flex', 
-              gap: '8px', 
-              marginBottom: '24px',
-              borderBottom: '1px solid var(--color-border)',
-              paddingBottom: '12px'
-            }}>
-              <button
-                onClick={() => setContentSubTab('today')}
-                style={{
-                  background: contentSubTab === 'today' ? 'var(--color-accent)' : 'transparent',
-                  color: contentSubTab === 'today' ? '#fff' : 'var(--color-fg-muted)',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  fontWeight: contentSubTab === 'today' ? 600 : 400,
-                }}
-              >
-                ✨ Сегодня
-              </button>
-              <button
-                onClick={() => setContentSubTab('break')}
-                style={{
-                  background: contentSubTab === 'break' ? 'var(--color-accent)' : 'transparent',
-                  color: contentSubTab === 'break' ? '#fff' : 'var(--color-fg-muted)',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  fontWeight: contentSubTab === 'break' ? 600 : 400,
-                }}
-              >
-                ☕ Перерыв
-              </button>
-              <button
-                onClick={() => setContentSubTab('calendar')}
-                style={{
-                  background: contentSubTab === 'calendar' ? 'var(--color-accent)' : 'transparent',
-                  color: contentSubTab === 'calendar' ? '#fff' : 'var(--color-fg-muted)',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  fontWeight: contentSubTab === 'calendar' ? 600 : 400,
-                }}
-              >
-                📅 Календарь
-              </button>
-            </div>
-            
-            {contentSubTab === 'today' && <TodayPanel />}
-            {contentSubTab === 'break' && <BreakPanel />}
-            {contentSubTab === 'calendar' && <CalendarPanel />}
-          </div>
-        );
-      
-      case 'fans':
-        return <FansPanel />;
-      
-      case 'finance':
-        return (
-          <div>
-            {/* Sub-tabs for Finance */}
-            <div style={{ 
-              display: 'flex', 
-              gap: '8px', 
-              marginBottom: '24px',
-              borderBottom: '1px solid var(--color-border)',
-              paddingBottom: '12px'
-            }}>
-              <button
-                onClick={() => setFinanceSubTab('revenue')}
-                style={{
-                  background: financeSubTab === 'revenue' ? 'var(--color-accent)' : 'transparent',
-                  color: financeSubTab === 'revenue' ? '#fff' : 'var(--color-fg-muted)',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  fontWeight: financeSubTab === 'revenue' ? 600 : 400,
-                }}
-              >
-                💰 Доходы
-              </button>
-              <button
-                onClick={() => setFinanceSubTab('monthly')}
-                style={{
-                  background: financeSubTab === 'monthly' ? 'var(--color-accent)' : 'transparent',
-                  color: financeSubTab === 'monthly' ? '#fff' : 'var(--color-fg-muted)',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  fontWeight: financeSubTab === 'monthly' ? 600 : 400,
-                }}
-              >
-                📈 Месячные
-              </button>
-              <button
-                onClick={() => setFinanceSubTab('planning')}
-                style={{
-                  background: financeSubTab === 'planning' ? 'var(--color-accent)' : 'transparent',
-                  color: financeSubTab === 'planning' ? '#fff' : 'var(--color-fg-muted)',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  fontWeight: financeSubTab === 'planning' ? 600 : 400,
-                }}
-              >
-                🎯 Планирование
-              </button>
-            </div>
-            
-            {financeSubTab === 'revenue' && <RevenuePanel />}
-            {financeSubTab === 'monthly' && <MonthlyStatsPanel />}
-            {financeSubTab === 'planning' && <PlanningPanel />}
-          </div>
-        );
-      
-      case 'analytics':
-        return (
-          <div>
-            {/* Sub-tabs for Analytics */}
-            <div style={{ 
-              display: 'flex', 
-              gap: '8px', 
-              marginBottom: '24px',
-              borderBottom: '1px solid var(--color-border)',
-              paddingBottom: '12px'
-            }}>
-              <button
-                onClick={() => setAnalyticsSubTab('analytics')}
-                style={{
-                  background: analyticsSubTab === 'analytics' ? 'var(--color-accent)' : 'transparent',
-                  color: analyticsSubTab === 'analytics' ? '#fff' : 'var(--color-fg-muted)',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  fontWeight: analyticsSubTab === 'analytics' ? 600 : 400,
-                }}
-              >
-                📊 Аналитика
-              </button>
-              <button
-                onClick={() => setAnalyticsSubTab('history')}
-                style={{
-                  background: analyticsSubTab === 'history' ? 'var(--color-accent)' : 'transparent',
-                  color: analyticsSubTab === 'history' ? '#fff' : 'var(--color-fg-muted)',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  fontWeight: analyticsSubTab === 'history' ? 600 : 400,
-                }}
-              >
-                📜 История
-              </button>
-            </div>
-            
-            {analyticsSubTab === 'analytics' && <AnalyticsPanel />}
-            {analyticsSubTab === 'history' && <HistoryPanel />}
-          </div>
-        );
-      
-      case 'tools':
-        return (
-          <div>
-            {/* Sub-tabs for Tools */}
-            <div style={{ 
-              display: 'flex', 
-              gap: '8px', 
-              marginBottom: '24px',
-              borderBottom: '1px solid var(--color-border)',
-              paddingBottom: '12px'
-            }}>
-              <button
-                onClick={() => setToolsSubTab('quickreplies')}
-                style={{
-                  background: toolsSubTab === 'quickreplies' ? 'var(--color-accent)' : 'transparent',
-                  color: toolsSubTab === 'quickreplies' ? '#fff' : 'var(--color-fg-muted)',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  fontWeight: toolsSubTab === 'quickreplies' ? 600 : 400,
-                }}
-              >
-                💬 Ответы
-              </button>
-              <button
-                onClick={() => setToolsSubTab('data')}
-                style={{
-                  background: toolsSubTab === 'data' ? 'var(--color-accent)' : 'transparent',
-                  color: toolsSubTab === 'data' ? '#fff' : 'var(--color-fg-muted)',
-                  border: 'none',
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  fontWeight: toolsSubTab === 'data' ? 600 : 400,
-                }}
-              >
-                💾 Данные
-              </button>
-            </div>
-            
-            {toolsSubTab === 'quickreplies' && <QuickRepliesPanel />}
-            {toolsSubTab === 'data' && <DataPanel />}
-          </div>
-        );
-      
-      default:
-        return <DashboardPanel />;
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 2000);
+  };
+
+  const handleCopy = async (text: string, messageId?: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('✓ Copied');
+      if (messageId) {
+        markAsUsed(messageId);
+      }
+    } catch (err) {
+      showToast('✗ Failed to copy');
     }
   };
 
-  return (
-    <div style={{ maxWidth: '860px', margin: '0 auto', padding: '32px 20px 80px' }}>
-      {/* Header */}
-      <header className="fade-in" style={{ marginBottom: '32px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <div>
-          <h1 className="font-display gradient-text" style={{ fontWeight: 600, fontSize: '32px', margin: '0 0 6px', letterSpacing: '-0.02em' }}>
-            Ассистент
-          </h1>
-          <p style={{ color: 'var(--color-fg-muted)', margin: 0, fontSize: '14px', letterSpacing: '0.01em' }}>
-            Управление контентом и фанатами
-          </p>
-        </div>
-        <button
-          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          className="icon-hover"
-          style={{
-            background: 'var(--color-surface2)',
-            border: '1px solid var(--color-border)',
-            color: 'var(--color-fg)',
-            padding: '10px 14px',
-            borderRadius: '10px',
-            fontSize: '18px',
-            cursor: 'pointer',
-          }}
-          title="Переключить тему"
-        >
-          {theme === 'dark' ? '☀️' : '🌙'}
-        </button>
-      </header>
+  const nextStream = getNextStream(settings.schedule);
 
-      {/* Main Navigation */}
-      <nav style={{ 
-        display: 'flex', 
-        gap: '4px', 
-        borderBottom: '2px solid var(--color-border)', 
-        marginBottom: '32px',
-        overflowX: 'auto',
-        paddingBottom: '0',
+  return (
+    <div style={{ 
+      maxWidth: '900px', 
+      margin: '0 auto', 
+      padding: '20px',
+      minHeight: '100vh',
+    }}>
+      {/* Header */}
+      <header style={{ 
+        marginBottom: '24px',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
       }}>
-        {mainTabs.map(tab => (
+        <div>
+          <h1 className="font-display" style={{ 
+            fontSize: '28px', 
+            fontWeight: 600,
+            margin: 0,
+            background: 'linear-gradient(135deg, var(--color-accent) 0%, var(--color-gold) 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+          }}>
+            Fan Manager
+          </h1>
+          <div style={{ fontSize: '13px', color: 'var(--color-fg-muted)', marginTop: '4px' }}>
+            {mode === 'live' && '🔴 LIVE'}
+            {mode === 'before_stream' && '⏰ Before Stream'}
+            {mode === 'offline' && '💤 Offline'}
+          </div>
+        </div>
+        
+        <div style={{ display: 'flex', gap: '8px' }}>
           <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            title={`Ctrl+${tab.shortcut}`}
+            onClick={() => setShowFavorites(true)}
             style={{
-              background: 'none',
-              border: 'none',
-              borderBottom: activeTab === tab.id ? '3px solid var(--color-accent)' : '3px solid transparent',
-              color: activeTab === tab.id ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+              background: 'var(--color-surface2)',
+              border: '1px solid var(--color-border)',
+              color: 'var(--color-fg)',
+              padding: '8px 16px',
+              borderRadius: '8px',
               fontSize: '14px',
-              padding: '14px 8px',
-              marginRight: '20px',
               cursor: 'pointer',
-              position: 'relative',
-              fontFamily: 'Inter, sans-serif',
-              whiteSpace: 'nowrap',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              fontWeight: activeTab === tab.id ? 600 : 400,
-              transition: 'all 0.2s ease',
             }}
           >
-            <span style={{ fontSize: '18px' }}>{tab.icon}</span>
-            {tab.label}
+            ⭐ Favorites
           </button>
-        ))}
-      </nav>
+          <button
+            onClick={() => setShowTemplates(true)}
+            style={{
+              background: 'var(--color-surface2)',
+              border: '1px solid var(--color-border)',
+              color: 'var(--color-fg)',
+              padding: '8px 16px',
+              borderRadius: '8px',
+              fontSize: '14px',
+              cursor: 'pointer',
+            }}
+          >
+            📝 Templates
+          </button>
+          <button
+            onClick={() => setShowSettings(true)}
+            style={{
+              background: 'var(--color-surface2)',
+              border: '1px solid var(--color-border)',
+              color: 'var(--color-fg)',
+              padding: '8px 16px',
+              borderRadius: '8px',
+              fontSize: '14px',
+              cursor: 'pointer',
+            }}
+          >
+            ⚙️ Settings
+          </button>
+        </div>
+      </header>
 
-      {/* Content */}
-      <main key={activeTab} className="fade-in">
-        {renderContent()}
-      </main>
+      {/* Next Stream Info */}
+      {nextStream && mode !== 'live' && (
+        <div style={{
+          background: 'var(--color-surface)',
+          border: '1px solid var(--color-border)',
+          borderRadius: '10px',
+          padding: '16px',
+          marginBottom: '20px',
+        }}>
+          <div style={{ fontSize: '13px', color: 'var(--color-fg-muted)', marginBottom: '8px' }}>
+            NEXT STREAM
+          </div>
+          <div style={{ fontSize: '18px', fontWeight: 600 }}>
+            {nextStream.day} {nextStream.startTime} - {nextStream.endTime}
+          </div>
+          <div style={{ fontSize: '14px', color: 'var(--color-accent)', marginTop: '4px' }}>
+            Starts in {formatTimeUntil(nextStream.minutesUntil)}
+          </div>
+        </div>
+      )}
+
+      {/* Mode Switcher */}
+      <div style={{
+        display: 'flex',
+        gap: '8px',
+        marginBottom: '24px',
+      }}>
+        <button
+          onClick={() => { setMode('before_stream'); saveMode('before_stream'); }}
+          style={{
+            flex: 1,
+            padding: '12px',
+            borderRadius: '8px',
+            border: mode === 'before_stream' ? '2px solid var(--color-accent)' : '1px solid var(--color-border)',
+            background: mode === 'before_stream' ? 'rgba(199,87,123,0.1)' : 'var(--color-surface)',
+            color: mode === 'before_stream' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+            cursor: 'pointer',
+            fontWeight: mode === 'before_stream' ? 600 : 400,
+          }}
+        >
+          ⏰ Before Stream
+        </button>
+        <button
+          onClick={() => { setMode('live'); saveMode('live'); }}
+          style={{
+            flex: 1,
+            padding: '12px',
+            borderRadius: '8px',
+            border: mode === 'live' ? '2px solid var(--color-accent)' : '1px solid var(--color-border)',
+            background: mode === 'live' ? 'rgba(199,87,123,0.1)' : 'var(--color-surface)',
+            color: mode === 'live' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+            cursor: 'pointer',
+            fontWeight: mode === 'live' ? 600 : 400,
+          }}
+        >
+          🔴 Live
+        </button>
+        <button
+          onClick={() => { setMode('offline'); saveMode('offline'); }}
+          style={{
+            flex: 1,
+            padding: '12px',
+            borderRadius: '8px',
+            border: mode === 'offline' ? '2px solid var(--color-accent)' : '1px solid var(--color-border)',
+            background: mode === 'offline' ? 'rgba(199,87,123,0.1)' : 'var(--color-surface)',
+            color: mode === 'offline' ? 'var(--color-fg)' : 'var(--color-fg-muted)',
+            cursor: 'pointer',
+            fontWeight: mode === 'offline' ? 600 : 400,
+          }}
+        >
+          💤 Offline
+        </button>
+      </div>
+
+      {/* Main Content */}
+      {mode === 'live' && (
+        <LiveDashboard 
+          messages={messages}
+          settings={settings}
+          onCopy={handleCopy}
+        />
+      )}
+      {mode === 'before_stream' && (
+        <BeforeStreamPanel 
+          messages={messages}
+          settings={settings}
+          onCopy={handleCopy}
+        />
+      )}
+      {mode === 'offline' && (
+        <OfflinePanel 
+          messages={messages}
+          settings={settings}
+          onCopy={handleCopy}
+        />
+      )}
+
+      {/* Modals */}
+      {showSettings && (
+        <SettingsPanel
+          settings={settings}
+          onSave={(newSettings: Settings) => {
+            setSettings(newSettings);
+            setShowSettings(false);
+          }}
+          onClose={() => setShowSettings(false)}
+        />
+      )}
+      {showFavorites && (
+        <FavoritesPanel
+          messages={messages}
+          onCopy={handleCopy}
+          onClose={() => setShowFavorites(false)}
+        />
+      )}
+      {showTemplates && (
+        <TemplatesPanel
+          messages={messages}
+          onUpdate={(newMessages: Message[]) => {
+            setMessages(newMessages);
+            saveMessages(newMessages);
+          }}
+          onClose={() => setShowTemplates(false)}
+        />
+      )}
+
+      {/* Toast */}
+      {toast && (
+        <div style={{
+          position: 'fixed',
+          bottom: '24px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          background: 'var(--color-surface2)',
+          border: '2px solid var(--color-accent)',
+          color: 'var(--color-fg)',
+          padding: '12px 24px',
+          borderRadius: '10px',
+          fontSize: '14px',
+          fontWeight: 600,
+          zIndex: 1000,
+          boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)',
+        }}>
+          {toast}
+        </div>
+      )}
     </div>
   );
 }
