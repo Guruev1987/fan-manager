@@ -8,26 +8,56 @@ export function createInitialMessages(): Message[] {
   const templates: Omit<Message, 'id' | 'createdAt' | 'updatedAt'>[] = [
     // === LIVE MODE ===
     
-    // Greeting
+    // Greeting (15 variants)
     { category: 'greeting', platform: 'all', mode: 'live', text: 'Hey babe! Welcome to the stream 💋', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'greeting', platform: 'all', mode: 'live', text: 'Hey gorgeous! So glad you\'re here ✨', tags: ['warm'], favorite: false, enabled: true },
     { category: 'greeting', platform: 'all', mode: 'live', text: 'Hey {name}! Look who decided to show up 😏', tags: ['playful'], favorite: false, enabled: true },
     { category: 'greeting', platform: 'all', mode: 'live', text: 'Welcome in babe! Ready to have some fun? 💜', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'greeting', platform: 'all', mode: 'live', text: 'Hey there! You made my night by showing up 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'greeting', platform: 'all', mode: 'live', text: 'Hey sexy! Come closer, I want to see you better 😈', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'greeting', platform: 'all', mode: 'live', text: 'Oh hey! I was just thinking about having some fun 💋', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'greeting', platform: 'all', mode: 'live', text: 'Welcome babe! You look like trouble... I like that 😏', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'greeting', platform: 'all', mode: 'live', text: 'Hey handsome! What brings you to my room tonight? 💜', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'greeting', platform: 'all', mode: 'live', text: 'Oh hi there! Stay a while, I\'m just getting started ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'greeting', platform: 'all', mode: 'live', text: 'Hey babe! Perfect timing, I was just about to get naughty 😈', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'greeting', platform: 'all', mode: 'live', text: 'Welcome to my little corner of paradise 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'greeting', platform: 'all', mode: 'live', text: 'Hey you! Don\'t be shy, come say hi properly 😏', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'greeting', platform: 'all', mode: 'live', text: 'Oh hello gorgeous! I love your username 💜', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'greeting', platform: 'all', mode: 'live', text: 'Hey babe! You just made my room 10x better 💋', tags: ['warm'], favorite: false, enabled: true },
     
-    // Returning user
+    // Returning user (15 variants)
     { category: 'returning_user', platform: 'all', mode: 'live', text: 'Hey {name}! There you are 💜 Missed you', tags: ['warm'], favorite: false, enabled: true },
     { category: 'returning_user', platform: 'all', mode: 'live', text: 'Welcome back babe! Been thinking about you 😏', tags: ['flirty'], favorite: false, enabled: true },
     { category: 'returning_user', platform: 'all', mode: 'live', text: 'Hey {name}! Good to see you again ✨', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'returning_user', platform: 'all', mode: 'live', text: 'Look who\'s back! I was wondering when you\'d show up 💋', tags: ['playful'], favorite: false, enabled: true },
     { category: 'returning_user', platform: 'all', mode: 'live', text: 'Hey babe! Perfect timing as always 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'returning_user', platform: 'all', mode: 'live', text: 'Oh {name}! I knew you\'d come back 😈', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'returning_user', platform: 'all', mode: 'live', text: 'Welcome back! I saved a special spot just for you 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'returning_user', platform: 'all', mode: 'live', text: 'Hey {name}! You always know how to make me smile ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'returning_user', platform: 'all', mode: 'live', text: 'There\'s my favorite viewer! Been waiting for you 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'returning_user', platform: 'all', mode: 'live', text: 'Oh hey {name}! Ready for round two? 😏', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'returning_user', platform: 'all', mode: 'live', text: 'Welcome back babe! I have something special for you 💋', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'returning_user', platform: 'all', mode: 'live', text: 'Hey {name}! You just made my night ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'returning_user', platform: 'all', mode: 'live', text: 'Look who decided to grace me with their presence 😈', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'returning_user', platform: 'all', mode: 'live', text: 'Hey babe! I was just talking about you 💋', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'returning_user', platform: 'all', mode: 'live', text: 'Welcome back {name}! My room feels complete now 💜', tags: ['warm'], favorite: false, enabled: true },
     
-    // Regular viewer
+    // Regular viewer (15 variants)
     { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'Hey {name}! My favorite viewer 💋', tags: ['warm'], favorite: false, enabled: true },
     { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'There\'s my regular! How\'s your day going? 💜', tags: ['friendly'], favorite: false, enabled: true },
     { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'Hey babe! Always love seeing you here 😏', tags: ['flirty'], favorite: false, enabled: true },
     { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'You always know how to make me smile {name} ✨', tags: ['warm'], favorite: false, enabled: true },
     { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'Hey {name}! You make this stream better 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'There\'s my VIP! Ready for another show? 😈', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'Hey {name}! You\'re the reason I love doing this 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'Oh {name}! My room wouldn\'t be the same without you ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'Hey babe! You always show up at the perfect time 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'There\'s my favorite! What mischief are we getting into today? 😏', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'Hey {name}! I was hoping you\'d drop by 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'You know the way to my heart {name} 💋', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'Hey babe! You\'re like my good luck charm ✨', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'Oh {name}! My favorite distraction 😈', tags: ['playful'], favorite: false, enabled: true },
+    { category: 'regular_viewer', platform: 'all', mode: 'live', text: 'Hey {name}! You always brighten my day 💜', tags: ['warm'], favorite: false, enabled: true },
     
     // Compliment response
     { category: 'compliment_response', platform: 'all', mode: 'live', text: 'Aww you\'re making me blush 🙈💋', tags: ['friendly'], favorite: false, enabled: true },
