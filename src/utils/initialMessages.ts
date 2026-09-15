@@ -189,6 +189,28 @@ export function createInitialMessages(): Message[] {
     { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Last few minutes! Don\'t be shy 💜', tags: ['playful'], favorite: false, enabled: true },
     { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Ending soon babe! Thanks for everything ✨', tags: ['warm'], favorite: false, enabled: true },
     { category: 'stream_ending', platform: 'all', mode: 'live', text: 'Final call babe! 💋', tags: ['friendly'], favorite: false, enabled: true },
+
+    // Private Message (20 variants)
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hey babe! Thanks for the message 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hi {name}! So glad you messaged me 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hey! I love hearing from you ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Oh hey babe! What\'s on your mind? 💋', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hey gorgeous! Thanks for reaching out 💋', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hi babe! You just made my day 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hey! I was hoping you\'d message me 😏', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Oh hi babe! Tell me everything 💜', tags: ['friendly'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hey {name}! Always love your messages 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hi babe! You\'re so sweet 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hey! Thanks for thinking of me ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Oh babe! Your message made me smile 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hey gorgeous! What can I do for you? 😏', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hi babe! I\'m all yours 💜', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hey! Love hearing from you babe 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Oh hi! You always know how to make me feel special 💜', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hey babe! Tell me what you\'re thinking 😏', tags: ['flirty'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hi! So happy you messaged me ✨', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Hey {name}! You just brightened my day 💋', tags: ['warm'], favorite: false, enabled: true },
+    { category: 'private_message', platform: 'all', mode: 'live', text: 'Oh babe! I was just thinking about you 💜', tags: ['flirty'], favorite: false, enabled: true },
     
     // === BEFORE STREAM MODE ===
     
