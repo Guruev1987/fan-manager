@@ -15,6 +15,7 @@ const LIVE_CATEGORIES: { id: MessageCategory; label: string; icon: string }[] = 
   { id: 'compliment_response', label: 'Compliment', icon: '💕' },
   { id: 'teasing_flirty', label: 'Flirty', icon: '😏' },
   { id: 'tip_reaction', label: 'Tip', icon: '💰' },
+  { id: 'conversation_continuation', label: 'Continue', icon: '💭' },
   { id: 'public_chat', label: 'Public', icon: '💬' },
   { id: 'private_message', label: 'PM', icon: '🔒' },
   { id: 'goodbye', label: 'Goodbye', icon: '👋' },

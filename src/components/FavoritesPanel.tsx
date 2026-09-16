@@ -1,13 +1,14 @@
-import { Message } from '../types';
+import { Message, Platform } from '../types';
 import { getMessageText } from '../utils/storage';
 
 interface Props {
   messages: Message[];
+  platform: Platform;
   onCopy: (text: string, messageId?: string) => void;
   onClose: () => void;
 }
 
-export default function FavoritesPanel({ messages, onCopy, onClose }: Props) {
+export default function FavoritesPanel({ messages, platform, onCopy, onClose }: Props) {
   const favorites = messages.filter(m => m.favorite && m.enabled);
 
   return (
@@ -57,7 +58,7 @@ export default function FavoritesPanel({ messages, onCopy, onClose }: Props) {
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {favorites.map(msg => {
-              const text = getMessageText(msg, 'stripchat', []);
+              const text = getMessageText(msg, platform, []);
               return (
                 <div
                   key={msg.id}

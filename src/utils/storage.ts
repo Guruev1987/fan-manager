@@ -77,6 +77,7 @@ export function replaceVariables(
 ): string {
   let result = text;
   Object.entries(variables).forEach(([key, value]) => {
+    // Fix: Use \\{ and \\} to match literal { and }
     result = result.replace(new RegExp(`\\{${key}\\}`, 'g'), value);
   });
   return result;
