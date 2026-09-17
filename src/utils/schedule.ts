@@ -201,6 +201,11 @@ export function saveSettings(settings: Settings): void {
 
 // Load settings
 export function loadSettings(): Settings {
-  const data = localStorage.getItem('fm_settings');
-  return data ? JSON.parse(data) : DEFAULT_SETTINGS;
+  try {
+    const data = localStorage.getItem('fm_settings');
+    return data ? JSON.parse(data) : DEFAULT_SETTINGS;
+  } catch (error) {
+    console.error('Failed to load settings:', error);
+    return DEFAULT_SETTINGS;
+  }
 }

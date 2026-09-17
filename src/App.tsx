@@ -236,6 +236,10 @@ export default function App() {
           messages={messages}
           settings={settings}
           onCopy={handleCopy}
+          onStartStream={() => {
+            setMode('live');
+            saveMode('live');
+          }}
         />
       )}
       {mode === 'offline' && (
