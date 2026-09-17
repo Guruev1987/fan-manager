@@ -11,6 +11,8 @@ const STORAGE_KEYS = {
   HISTORY: 'fm_history',
   LAST_USED: 'fm_last_used',
   MODE: 'fm_mode',
+  STREAM_PACKS: 'fm_stream_packs',
+  STREAM_PACK_HISTORY: 'fm_stream_pack_history',
 };
 
 // Generate unique ID
@@ -140,4 +142,77 @@ export function saveMode(mode: string): void {
 
 export function loadMode(): string {
   return localStorage.getItem(STORAGE_KEYS.MODE) || 'offline';
+}
+
+// Stream Packs
+import { StreamPack, StreamPackHistoryEntry } from '../types';
+
+export function saveStreamPacks(packs: StreamPack[]): void {
+  localStorage.setItem(STORAGE_KEYS.STREAM_PACKS, JSON.stringify(packs));
+}
+
+export function loadStreamPacks(): StreamPack[] {
+  try {
+    const data = localStorage.getItem(STORAGE_KEYS.STREAM_PACKS);
+    return data ? JSON.parse(data) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveStreamPack(pack: StreamPack): void {
+  const packs = loadStreamPacks();
+  const idx = packs.findIndex(p => p.id === pack.id);
+  if (idx >= 0) {
+    packs[idx] = pack;
+  } else {
+    packs.push(pack);
+  }
+  saveStreamPacks(packs);
+}
+
+export function getActiveDraft(): StreamPack | null {
+  const packs = loadStreamPacks();
+  return packs.find(p => p.status === 'draft') || null;
+}
+
+export function saveStreamPackHistory(entries: StreamPackHistoryEntry[]): void {
+  localStorage.setItem(STORAGE_KEYS.STREAM_PACK_HISTORY, JSON.stringify(entries));
+}
+
+export function loadStreamPackHistory(): StreamPackHistoryEntry[] {
+  try {
+    const data = localStorage.getItem(STORAGE_KEYS.STREAM_PACK_HISTORY);
+    return data ? JSON.parse(data) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function addStreamPackHistoryEntry(entry: StreamPackHistoryEntry): void {
+  const entries = loadStreamPackHistory();
+  entries.unshift(entry);
+  if (entries.length > 100) entries.pop();
+  saveStreamPackHistory(entries);
+}
+
+// Platform-specific last used (for per-platform anti-repeat)
+export function savePlatformLastUsed(platform: string, messageIds: string[]): void {
+  localStorage.setItem(`fm_last_used_${platform}`, JSON.stringify(messageIds));
+}
+
+export function loadPlatformLastUsed(platform: string): string[] {
+  try {
+    const data = localStorage.getItem(`fm_last_used_${platform}`);
+    return data ? JSON.parse(data) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function markAsUsedOnPlatform(messageId: string, platform: string): void {
+  const lastUsed = loadPlatformLastUsed(platform);
+  lastUsed.unshift(messageId);
+  if (lastUsed.length > 10) lastUsed.pop();
+  savePlatformLastUsed(platform, lastUsed);
 }
