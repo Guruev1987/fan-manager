@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Mode, Platform, Message, Settings } from './types';
-import { loadMessages, saveMessages, loadMode, saveMode, loadLastUsed, markAsUsed } from './utils/storage';
-import { loadSettings, determineMode, getNextStream, formatTimeUntil } from './utils/schedule';
+import { loadMessages, saveMessages, loadMode, saveMode, loadLastUsed, markAsUsed, addToHistory } from './utils/storage';
+import { loadSettings, saveSettings, determineMode, getNextStream, formatTimeUntil } from './utils/schedule';
 import { createInitialMessages } from './utils/initialMessages';
 import { copyToClipboard } from './utils/clipboard';
 import LiveDashboard from './components/LiveDashboard';
@@ -53,6 +53,16 @@ export default function App() {
       showToast('✓ Copied');
       if (messageId) {
         markAsUsed(messageId);
+        
+        // Find message to get category and add to history
+        const message = messages.find(m => m.id === messageId);
+        if (message) {
+          addToHistory(
+            messageId,
+            message.category,
+            settings.currentPlatform
+          );
+        }
       }
     } else {
       showToast('✗ Failed to copy');
@@ -242,6 +252,7 @@ export default function App() {
           settings={settings}
           onSave={(newSettings: Settings) => {
             setSettings(newSettings);
+            saveSettings(newSettings);
             setShowSettings(false);
           }}
           onClose={() => setShowSettings(false)}
@@ -250,6 +261,7 @@ export default function App() {
       {showFavorites && (
         <FavoritesPanel
           messages={messages}
+          platform={settings.currentPlatform}
           onCopy={handleCopy}
           onClose={() => setShowFavorites(false)}
         />
