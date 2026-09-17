@@ -101,3 +101,50 @@ export interface AppState {
   history: UsageHistory[];
   lastUsedMessages: string[];
 }
+
+// Prepare Stream types
+export type StreamPackItemType = 
+  | 'room_topic'
+  | 'pre_stream_message'
+  | 'pm_message'
+  | 'going_online'
+  | 'conversation_starter'
+  | 'checklist_item';
+
+export interface StreamPackItem {
+  id: string;
+  type: StreamPackItemType;
+  text: string;
+  category?: MessageCategory;
+  pinned: boolean;
+  copied: boolean;
+  sourceMessageId?: string; // ID из основной библиотеки
+}
+
+export interface PlatformPack {
+  platform: Platform;
+  roomTopics: StreamPackItem[];
+  preStreamMessages: StreamPackItem[];
+  pmMessages: StreamPackItem[];
+  goingOnlineMessages: StreamPackItem[];
+  conversationStarters: StreamPackItem[];
+  checklist: StreamPackItem[];
+}
+
+export interface StreamPack {
+  id: string;
+  createdAt: number;
+  status: 'draft' | 'active' | 'completed';
+  platforms: {
+    [key in Platform]: PlatformPack;
+  };
+}
+
+export interface StreamPackHistoryEntry {
+  id: string;
+  packId: string;
+  date: string;
+  platform: Platform;
+  itemsUsed: string[];
+  timestamp: number;
+}
